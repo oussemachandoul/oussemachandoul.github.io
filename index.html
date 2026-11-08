@@ -201,7 +201,8 @@
           <h3 id="p-cat" data-i18n="p.cat.title">Secured catalogue service</h3>
           <p data-i18n="p.cat.desc">The catalogue microservice I built in a team e-commerce project, extracted to run with one command. A Spring Cloud Gateway checks Keycloak tokens; the service, found through a password-protected Eureka, checks them again and enforces admin and manager roles. 56 tests cover the full 401 / 403 matrix without a running Keycloak.</p>
           <ul class="chips"><li>Spring Cloud</li><li>Keycloak</li><li>Eureka</li><li>PostgreSQL</li><li>Docker</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/spring-cloud-catalogue-service" data-repo="spring-cloud-catalogue-service"><span data-i18n="code">Code</span> ↗</a></div>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/spring-cloud-catalogue-service" data-repo="spring-cloud-catalogue-service"><span data-i18n="code">Code</span> ↗</a>
+            <button type="button" class="link demo-btn" data-demo="demo-cat"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
         <article class="card span-2 reveal" aria-labelledby="p-trade">
@@ -516,6 +517,54 @@ $ grep &quot;Published outbox.*aggregateId=$ID&quot; app.log | grep -o &#x27;FE_
 FE_INGESTED FE_VALIDATED FE_ENRICHED FE_ENTITLEMENT_REQUESTED FE_EXECUTED FE_CLOSED</code></pre>
       </div>
       <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run</code></p>
+    </div>
+  </dialog>
+
+  <dialog class="demo" id="demo-cat" aria-labelledby="demo-cat-t">
+    <div class="demo-head">
+      <div>
+        <p class="tag mono" data-i18n="demo.kicker">Recorded 8 Nov 2026 · fresh clone · output trimmed, never edited</p>
+        <h3 id="demo-cat-t" data-i18n="p.cat.title">Secured catalogue service</h3>
+      </div>
+      <div class="demo-tools">
+        <button type="button" class="demo-replay" data-i18n="demo.replay">Replay</button>
+        <button type="button" class="demo-close" aria-label="Close" data-i18n-attr="aria-label:demo.close" autofocus>✕</button>
+      </div>
+    </div>
+    <div class="demo-body">
+      <p class="demo-note" data-i18n="demo.cat.note">One command starts Keycloak, Eureka, the gateway, the service and PostgreSQL. Then every call from the README and a few more: anyone can read, a manager can write but not delete, only an admin deletes, the reader can never write, and forged tokens stop at the gateway. Eureka itself sits behind a password.</p>
+      <div class="term">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>bash · spring-cloud-catalogue-service</span></div>
+        <pre tabindex="0" aria-label="Terminal session" data-i18n-attr="aria-label:demo.term"><code>$ ./scripts/init-env.sh
+Created .env with random passwords (readable only by you).
+Demo user passwords: grep DEMO_ .env
+$ docker compose up -d --build --wait
+…
+ Container catalogue-gateway-1  Healthy
+$ ./scripts/demo.sh --matrix
+METHOD PORT/PATH                     CALLER           STATUS
+GET    :8080/api/catalogue/items     anonymous        200 OK
+POST   :8080/api/catalogue/items     anonymous        401 Unauthorized
+POST   :8080/api/catalogue/items     manager          201 Created
+       Location: http://localhost:8080/api/catalogue/items/4
+DELETE :8080/api/catalogue/items/4   manager          403 Forbidden
+PUT    :8080/api/catalogue/items/4   manager          200 OK
+GET    :8080/api/catalogue/items/4   reader           200 OK
+POST   :8080/api/catalogue/items     reader           403 Forbidden
+PUT    :8080/api/catalogue/items/4   reader           403 Forbidden
+DELETE :8080/api/catalogue/items/4   reader           403 Forbidden
+DELETE :8080/api/catalogue/items/4   catalogue-admin  204 No Content
+GET    :8080/api/catalogue/items/4   anonymous        404 Not Found
+POST   :8080/api/catalogue/items     manager          400 Bad Request
+POST   :8080/api/catalogue/items     garbage          401 Unauthorized
+POST   :8080/api/catalogue/items     tampered         401 Unauthorized
+GET    :8761/eureka/apps             anonymous        401
+GET    :8761/eureka/apps             eureka           200
+       registered: GATEWAY (UP), CATALOGUE-SERVICE (UP)
+GET    :8080/actuator/health         anonymous        200 OK
+All status codes as expected.</code></pre>
+      </div>
+      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>./scripts/init-env.sh &amp;&amp; docker compose up -d --build --wait</code></p>
     </div>
   </dialog>
 

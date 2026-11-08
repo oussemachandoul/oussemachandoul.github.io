@@ -102,6 +102,7 @@
     'demo.job.note': 'L’échantillon hors ligne : neuf offres, un doublon entre sources éliminé, les correspondances classées, quatre brouillons rédigés. La revue se fait d’une touche par brouillon, et un brouillon jamais approuvé ne peut pas être marqué comme envoyé.',
     'demo.fin.note': 'Huit soumissions identiques en même temps donnent un seul événement, et une copie reformatée est aussi reconnue. Le mauvais rôle reçoit 403, un état sauté 422, et chaque étape laisse un événement outbox que le relais publie dans l’ordre.',
     'demo.trade.note': 'Cinq valeurs passent dans le pipeline : chaque signal porte sa justification et ses sources de données, et l’API renvoie le même enregistrement. Sur le tableau de bord, AMZN est un BUY car le sentiment dépasse +0,10 et la clôture est au-dessus de sa moyenne sur 20 jours.',
+    'demo.cat.note': 'Une commande démarre Keycloak, Eureka, la passerelle, le service et PostgreSQL. Puis chaque appel du README et quelques autres : tout le monde peut lire, un manager peut écrire mais pas supprimer, seul un admin supprime, le lecteur n’écrit jamais, et les jetons falsifiés s’arrêtent à la passerelle. Eureka lui-même est protégé par un mot de passe.',
     'demo.trade.cap1': 'Tableau de bord Streamlit : le signal, sa justification, sa provenance et la clôture face à sa moyenne sur 20 jours.',
     'foot': 'HTML, CSS et JavaScript écrits à la main · aucun pistage',
     'foot.src': 'Source ↗'
@@ -197,10 +198,10 @@
   // Each card opens a dialog with a real terminal session (trimmed, never edited). The session replays line by
   // line: commands are typed, output appears; reduced motion shows it all at once. Text is built with text nodes.
   var MARKS = [
-    [/^(HTTP 2\d\d|✓|Healthy|BUY|Marked as submitted\.|\d+ passed|errors: none)/, 'ok'],
+    [/^(HTTP 2\d\d|2\d\d (OK|Created|No Content)|✓|Healthy|BUY|Marked as submitted\.|\d+ passed|errors: none|All status codes as expected\.)/, 'ok'],
     [/^(HTTP [45]\d\d|✗|error:|DB error:|'not authorized'|\(False,|Invalid transition|Not allowed|SELL)/, 'no']
   ];
-  var TOKENS = /HTTP [2-5]\d\d|✓|✗|\bHealthy\b|\bBUY\b|\bSELL\b|Marked as submitted\.|\b\d+ passed\b|errors: none|\berror:|DB error:|'not authorized'|\(False,|Invalid transition|Not allowed/g;
+  var TOKENS = /\b2\d\d (?:OK|Created|No Content)\b|\b[45]\d\d (?:Unauthorized|Forbidden|Not Found|Bad Request)\b|All status codes as expected\.|HTTP [2-5]\d\d|✓|✗|\bHealthy\b|\bBUY\b|\bSELL\b|Marked as submitted\.|\b\d+ passed\b|errors: none|\berror:|DB error:|'not authorized'|\(False,|Invalid transition|Not allowed/g;
   function paint(line) {
     var el = document.createElement('span');
     el.className = 'ln';
