@@ -167,33 +167,33 @@
         <article class="card span-2 reveal" aria-labelledby="p-crew">
           <p class="tag mono" data-i18n="p.crew.tag">Multi-agent · Python</p>
           <h3 id="p-crew" data-i18n="p.crew.title">Agentic database assistant</h3>
-          <p data-i18n="p.crew.desc">Three cooperating agents (intent, query, answer) turn a plain-language question into a safe, read-only query over a SQLite database and explain the result. A public, from-scratch version of the pattern I built at work, runnable offline.</p>
-          <ul class="chips"><li>CrewAI</li><li>Groq / litellm</li><li>SQLite</li><li>pytest</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/crew" data-repo="crew"><span data-i18n="code">Code</span> ↗</a></div>
+          <p data-i18n="p.crew.desc">Three CrewAI agents route a plain-English question, write the query and explain the result. Model-written SQL must pass four layers before it touches data: a statement validator, a read-only connection, an allow-list enforced by the database engine, and time and row limits. Every step falls back to fixed rules without a key; 63 offline tests. A public, from-scratch version of the pattern I built at work.</p>
+          <ul class="chips"><li>CrewAI</li><li>LiteLLM / Groq</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/crewai-db-assistant" data-repo="crewai-db-assistant"><span data-i18n="code">Code</span> ↗</a></div>
         </article>
 
         <article class="card reveal" aria-labelledby="p-job">
           <p class="tag mono" data-i18n="p.job.tag">Agent · human in the loop</p>
           <h3 id="p-job" data-i18n="p.job.title">Job-search agent</h3>
-          <p data-i18n="p.job.desc">Collects offers from public job APIs and feeds, filters and ranks them with an LLM, drafts tailored applications, and waits for my approval before anything is sent.</p>
-          <ul class="chips"><li>Python</li><li>LLM ranking</li><li>SQLite</li></ul>
+          <p data-i18n="p.job.desc">Pulls offers from seven public job APIs and feeds, removes duplicates across sources, ranks them with an LLM (or a keyword fallback) and drafts applications. Nothing leaves without my approval: the data layer itself refuses any other path. 30 tests, runs offline.</p>
+          <ul class="chips"><li>Python</li><li>litellm / Groq</li><li>SQLite</li><li>pytest</li></ul>
           <div class="links"><a class="link" href="https://github.com/oussemachandoul/job-agent" data-repo="job-agent"><span data-i18n="code">Code</span> ↗</a></div>
         </article>
 
         <article class="card reveal" aria-labelledby="p-studio">
           <p class="tag mono" data-i18n="p.studio.tag">RAG · assistant</p>
           <h3 id="p-studio" data-i18n="p.studio.title">StudioLab assistant</h3>
-          <p data-i18n="p.studio.desc">A question-answering assistant for a cloud studio's offer: retrieval over a knowledge base, an extractive model for precise answers and a generative model for the rest, with intent gating.</p>
-          <ul class="chips"><li>Flask</li><li>Transformers</li><li>RAG</li></ul>
+          <p data-i18n="p.studio.desc">Bilingual RAG assistant for a cloud provider's website, first built during my 2025 internship at StudioLab. An intent gate answers navigation instantly; retrieval scores decide whether a model (Qwen2.5 generation or DistilBERT QA) is called at all, so off-topic questions never reach one. Answers cite their sources; 57 tests.</p>
+          <ul class="chips"><li>Flask</li><li>scikit-learn</li><li>Transformers</li><li>RAG</li></ul>
           <div class="links"><a class="link" href="https://github.com/oussemachandoul/studiolab-assistant" data-repo="studiolab-assistant"><span data-i18n="code">Code</span> ↗</a></div>
         </article>
 
         <article class="card reveal" aria-labelledby="p-fin">
           <p class="tag mono" data-i18n="p.fin.tag">Backend · reliability</p>
           <h3 id="p-fin" data-i18n="p.fin.title">Financial event processor</h3>
-          <p data-i18n="p.fin.desc">Ingests financial events exactly once: a state machine rejects illegal transitions, idempotency keys stop duplicates, and a transactional outbox publishes changes atomically.</p>
-          <ul class="chips"><li>Java</li><li>Spring Boot</li><li>JPA</li><li>Outbox</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/finance" data-repo="finance"><span data-i18n="code">Code</span> ↗</a></div>
+          <p data-i18n="p.fin.desc">Moves financial instructions through a strict 8-state lifecycle. Each change and its outbox event commit in one transaction, a relay publishes them with retries, duplicates are caught even under concurrent requests, and each step belongs to one role. 36 integration tests.</p>
+          <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Outbox</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/financial-event-processor" data-repo="financial-event-processor"><span data-i18n="code">Code</span> ↗</a></div>
         </article>
 
         <article class="card reveal" aria-labelledby="p-cat">
@@ -207,9 +207,9 @@
         <article class="card span-2 reveal" aria-labelledby="p-trade">
           <p class="tag mono" data-i18n="p.trade.tag">ML · data pipeline · MLOps</p>
           <h3 id="p-trade" data-i18n="p.trade.title">News-sentiment trading signals</h3>
-          <p data-i18n="p.trade.desc">Ingests financial news, scores sentiment with FinBERT (or a lexicon fallback), turns it into trading signals and serves them through an API and a dashboard, with scheduled pipelines, containers and CI.</p>
-          <ul class="chips"><li>FastAPI</li><li>FinBERT</li><li>Prefect</li><li>Streamlit</li><li>Docker / K8s</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/trading" data-repo="trading"><span data-i18n="code">Code</span> ↗</a></div>
+          <p data-i18n="p.trade.desc">An end-to-end pipeline that turns financial headlines into explainable BUY / SELL / HOLD signals: FinBERT (or a built-in lexicon without PyTorch) scores each headline, a price-trend check confirms it, and every signal is stored with its reason and data provenance. A typed API, a dashboard and a Prefect flow share the same steps; runs offline, 39 tests, Docker images smoke-tested in CI. Educational, not financial advice.</p>
+          <ul class="chips"><li>FastAPI</li><li>FinBERT</li><li>Prefect</li><li>Streamlit</li><li>SQLAlchemy</li><li>Docker</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/news-sentiment-signals" data-repo="news-sentiment-signals"><span data-i18n="code">Code</span> ↗</a></div>
         </article>
       </div>
     </section>
