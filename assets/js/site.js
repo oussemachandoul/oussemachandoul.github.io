@@ -87,6 +87,22 @@
     'sk.ops.v': 'Docker, GitHub Actions, Linux, tests à tous les niveaux (unitaires, intégration, bout en bout), Angular côté front',
     'contact.title': 'Vous construisez quelque chose avec des LLM <em>qui doit être juste ?</em>',
     'contact.sub': 'Je réponds à chaque message, en français, en anglais ou en arabe.',
+    /* recorded demos */
+    'demo.open': 'Voir la démo',
+    'demo.kicker': 'Enregistré le 8 nov. 2026 · clone neuf · sortie raccourcie, jamais modifiée',
+    'demo.replay': 'Rejouer',
+    'demo.close': 'Fermer',
+    'demo.try': 'À essayer :',
+    'demo.term': 'Session de terminal',
+    'demo.tf.note': 'Un clone neuf construit avec Docker, sans aucun réglage, puis les parcours navigateur du dépôt : « Essayer la démo » sur chaque page, en anglais et sur un téléphone en français ; puis le copilote avec une seule clé d’IA. Il lit votre travail, propose une modification et n’agit qu’après votre approbation.',
+    'demo.tf.cap1': 'Le copilote liste les tâches d’Atlas Mobile à risque, puis propose d’en réattribuer une : la modification attend l’approbation.',
+    'demo.tf.cap2': 'Tableau d’équipe rempli par « Essayer la démo ».',
+    'demo.tf.cap3': 'Automatisations Quand / Si / Alors avec historique d’exécution.',
+    'demo.crew.note': 'Avec un petit modèle local (Ollama, 3B), une question devient du SQL puis une réponse. Quand on lui demande de supprimer une table, le modèle écrit lui-même le DROP, et le validateur l’arrête avant que la base ne le voie. Les couches suivantes, appelées directement, refusent une seconde instruction et une écriture cachée dans un WITH. Les tests n’ont besoin d’aucune clé.',
+    'demo.job.note': 'L’échantillon hors ligne : neuf offres, un doublon entre sources éliminé, les correspondances classées, quatre brouillons rédigés. La revue se fait d’une touche par brouillon, et un brouillon jamais approuvé ne peut pas être marqué comme envoyé.',
+    'demo.fin.note': 'Huit soumissions identiques en même temps donnent un seul événement, et une copie reformatée est aussi reconnue. Le mauvais rôle reçoit 403, un état sauté 422, et chaque étape laisse un événement outbox que le relais publie dans l’ordre.',
+    'demo.trade.note': 'Cinq valeurs passent dans le pipeline : chaque signal porte sa justification et ses sources de données, et l’API renvoie le même enregistrement. Sur le tableau de bord, AMZN est un BUY car le sentiment dépasse +0,10 et la clôture est au-dessus de sa moyenne sur 20 jours.',
+    'demo.trade.cap1': 'Tableau de bord Streamlit : le signal, sa justification, sa provenance et la clôture face à sa moyenne sur 20 jours.',
     'foot': 'HTML, CSS et JavaScript écrits à la main · aucun pistage',
     'foot.src': 'Source ↗'
   };
@@ -176,6 +192,94 @@
       });
     });
   }
+
+  /* ---------------------------------------------------------------- recorded demos */
+  // Each card opens a dialog with a real terminal session (trimmed, never edited). The session replays line by
+  // line: commands are typed, output appears; reduced motion shows it all at once. Text is built with text nodes.
+  var MARKS = [
+    [/^(HTTP 2\d\d|✓|Healthy|BUY|Marked as submitted\.|\d+ passed|errors: none)/, 'ok'],
+    [/^(HTTP [45]\d\d|✗|error:|DB error:|'not authorized'|\(False,|Invalid transition|Not allowed|SELL)/, 'no']
+  ];
+  var TOKENS = /HTTP [2-5]\d\d|✓|✗|\bHealthy\b|\bBUY\b|\bSELL\b|Marked as submitted\.|\b\d+ passed\b|errors: none|\berror:|DB error:|'not authorized'|\(False,|Invalid transition|Not allowed/g;
+  function paint(line) {
+    var el = document.createElement('span');
+    el.className = 'ln';
+    var cmd = /^(\$|>>>|>) /.exec(line); // shell, Python, and continuation prompts
+    if (line === '…') { el.className += ' skip'; el.textContent = line; return el; }
+    if (cmd) {
+      el.className += ' cmd';
+      var p = document.createElement('span'); p.className = 'p'; p.textContent = cmd[1] + ' ';
+      el.appendChild(p);
+      var rest = line.slice(cmd[0].length), hash = rest.search(/\s{2,}#\s|^#\s/);
+      el.dataset.text = hash < 0 ? rest : rest.slice(0, hash);
+      el.dataset.comment = hash < 0 ? '' : rest.slice(hash);
+      return el;
+    }
+    var last = 0, m;
+    TOKENS.lastIndex = 0;
+    while ((m = TOKENS.exec(line))) {
+      if (m.index > last) el.appendChild(document.createTextNode(line.slice(last, m.index)));
+      var t = document.createElement('span');
+      t.className = MARKS[0][0].test(m[0]) ? 'ok' : 'no';
+      t.textContent = m[0];
+      el.appendChild(t);
+      last = m.index + m[0].length;
+    }
+    if (last < line.length) el.appendChild(document.createTextNode(line.slice(last)));
+    return el;
+  }
+  function finishCmd(el) {
+    var tail = el.lastChild && el.lastChild.className === 'cmd-text' ? el.lastChild : null;
+    if (!tail) { tail = document.createElement('span'); tail.className = 'cmd-text'; el.appendChild(tail); }
+    tail.textContent = el.dataset.text;
+    if (el.dataset.comment) { var c = document.createElement('span'); c.className = 'c'; c.textContent = el.dataset.comment; el.appendChild(c); }
+  }
+  function Replay(pre) {
+    var source = pre.textContent.replace(/\n$/, '').split('\n'), timer = 0, caret = document.createElement('span');
+    caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+    function all() {
+      clearTimeout(timer); pre.textContent = '';
+      source.forEach(function (l) { var el = paint(l); if (el.dataset.text != null) finishCmd(el); pre.appendChild(el); });
+    }
+    function play() {
+      if (reduced) return all();
+      clearTimeout(timer); pre.textContent = ''; pre.scrollTop = 0;
+      var i = 0;
+      (function next() {
+        if (i >= source.length) { caret.remove(); return; }
+        var el = paint(source[i++]);
+        pre.appendChild(el);
+        var follow = function () { pre.scrollTop = pre.scrollHeight; };
+        if (el.dataset.text == null) { follow(); timer = setTimeout(next, 26); return; }
+        var text = el.dataset.text, n = 0, out = document.createElement('span');
+        out.className = 'cmd-text'; el.appendChild(out); el.appendChild(caret); follow();
+        (function type() {
+          n = Math.min(text.length, n + Math.max(2, Math.ceil(text.length / 20))); // a command types in about 0.25 s
+          out.textContent = text.slice(0, n);
+          if (n < text.length) { timer = setTimeout(type, 12); return; }
+          caret.remove(); finishCmd(el); el.appendChild(caret);
+          timer = setTimeout(function () { caret.remove(); next(); }, 220);
+        })();
+      })();
+    }
+    return { play: play, all: all, stop: function () { clearTimeout(timer); } };
+  }
+  document.querySelectorAll('dialog.demo').forEach(function (dlg) {
+    var pre = dlg.querySelector('.term pre'), replay = pre ? Replay(pre) : null;
+    if (replay) replay.all(); // readable even before the first replay
+    document.querySelectorAll('[data-demo="' + dlg.id + '"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        dlg.showModal();
+        if (replay) replay.play();
+      });
+    });
+    dlg.querySelector('.demo-close').addEventListener('click', function () { dlg.close(); });
+    var again = dlg.querySelector('.demo-replay');
+    if (again) again.addEventListener('click', function () { replay.play(); });
+    if (pre) pre.addEventListener('dblclick', function () { replay.all(); }); // impatient readers: everything at once
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // click on the backdrop
+    dlg.addEventListener('close', function () { if (replay) replay.all(); });
+  });
 
   /* ---------------------------------------------------------------- the agent trace */
   var svg = document.querySelector('.graph');

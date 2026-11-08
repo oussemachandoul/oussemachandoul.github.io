@@ -296,6 +296,55 @@ body::before {
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
 .js .reveal.in { opacity: 1; transform: none; }
 
+/* ------------------------------------------------------------------ recorded demos */
+.demo-btn { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.demo-btn .play-i { font-size: 10px; }
+.btn.demo-btn { padding: 0 16px; border: 1px solid var(--line-2); }
+html:has(dialog.demo[open]) { overflow: hidden; }
+dialog.demo {
+  width: min(1000px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; margin: auto;
+  border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); color: var(--ink);
+  box-shadow: 0 40px 120px -30px rgb(0 0 0 / .6); overflow: hidden;
+}
+dialog.demo[open] { display: flex; flex-direction: column; animation: demo-in .4s var(--ease); }
+dialog.demo::backdrop { background: rgb(4 7 11 / .66); backdrop-filter: blur(6px); }
+@keyframes demo-in { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+.demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 14px; border-bottom: 1px solid var(--line); }
+.demo-head .tag { margin-bottom: 6px; }
+.demo-head h3 { font: 400 32px/1.1 var(--font-display); letter-spacing: -.01em; }
+.demo-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.demo-tools button {
+  height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card);
+  color: var(--ink); font: 500 13px/1 var(--font-mono); cursor: pointer;
+}
+.demo-tools button:hover { border-color: var(--accent); }
+.demo-body { overflow: auto; padding: 18px 24px 24px; display: flex; flex-direction: column; gap: 16px; overscroll-behavior: contain; }
+.demo-body > * { flex-shrink: 0; } /* the terminal (overflow: hidden) would otherwise shrink to nothing in a tall dialog */
+.demo-note { color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+.term { border-radius: 12px; border: 1px solid rgb(255 255 255 / .1); background: #06090D; overflow: hidden; }
+.term .window-bar { color: #7D8896; border-bottom-color: rgb(255 255 255 / .07); }
+.term .window-bar i { background: rgb(255 255 255 / .14); }
+.term pre {
+  margin: 0; padding: 14px 18px 16px; max-height: min(56vh, 520px); overflow: auto; tab-size: 4;
+  font: 400 12.5px/1.62 var(--font-mono); color: #C3CDD8; white-space: pre;
+}
+.term pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.term .ln { display: block; min-height: 1.62em; }
+.term .ln.cmd { color: #EEF3F8; }
+.term .ln.cmd + .ln:not(.cmd) { margin-top: 2px; }
+.term .p { color: #4FE3C1; }
+.term .c, .term .skip { color: #5F6B79; }
+.term .ok { color: #4FE3C1; }
+.term .no { color: #A9B8FF; }
+.term .caret { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.18em; background: #4FE3C1; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.demo-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.demo-shots figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); background: var(--card); }
+.demo-shots figure.wide { grid-column: 1 / -1; }
+.demo-shots img { display: block; width: 100%; height: auto; }
+.demo-shots figcaption { padding: 8px 12px; font: 400 12px/1.4 var(--font-mono); color: var(--muted); border-top: 1px solid var(--line); }
+.demo-foot { font: 400 12px/1.5 var(--font-mono); color: var(--muted); }
+
 /* ------------------------------------------------------------------ responsive */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
@@ -335,6 +384,12 @@ body::before {
   .foot { padding: 24px 16px 36px; }
   .log li { grid-template-columns: 66px 1fr; }
   .graph .node text { font-size: 15px; }
+  dialog.demo { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: var(--radius-md); }
+  .demo-head { padding: 16px 16px 12px; }
+  .demo-head h3 { font-size: 26px; }
+  .demo-body { padding: 14px 16px 18px; }
+  .term pre { font-size: 11.5px; padding: 12px; }
+  .demo-shots { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
