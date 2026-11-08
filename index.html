@@ -38,8 +38,9 @@
     (function () {
       var d = document.documentElement, t = null, l = null;
       try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      var q = (location.search.match(/[?&]lang=(en|fr)\b/) || [])[1];
       d.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      d.lang = l || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      d.lang = q || l || 'en'; // English first; French by link (?lang=fr) or by choice
     })();
   </script>
 </head>
@@ -58,7 +59,10 @@
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="nav-tools">
-      <button class="tool lang" id="lang" type="button" aria-label="Passer en français" data-i18n-attr="aria-label:lang.switch"><span data-i18n="lang.other">FR</span></button>
+      <div class="langs" role="group" aria-label="Language / Langue">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" data-lang="fr" lang="fr" aria-pressed="false" title="Français">FR</button>
+      </div>
       <button class="tool" id="theme" type="button" aria-label="Switch to light mode" data-i18n-attr="aria-label:theme.toLight">
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>

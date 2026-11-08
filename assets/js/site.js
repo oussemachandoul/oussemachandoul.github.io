@@ -9,7 +9,6 @@
   var FR = {
     'skip': 'Aller aux projets',
     'nav.work': 'Projets', 'nav.experience': 'Expérience', 'nav.about': 'À propos', 'nav.contact': 'Contact',
-    'lang.switch': 'Switch to English', 'lang.other': 'EN',
     'theme.toLight': 'Passer en mode clair', 'theme.toDark': 'Passer en mode sombre',
     'hero.eyebrow': 'Ingénieur logiciel · Backend & IA · ouvert au télétravail',
     'hero.title': 'De l’IA agentique sur de vraies données, <em>construite comme du logiciel backend.</em>',
@@ -93,6 +92,7 @@
   };
 
   /* ---------------------------------------------------------------- language */
+  var langButtons = document.querySelectorAll('[data-lang]');
   var EN = {};
   var textNodes = document.querySelectorAll('[data-i18n]');
   var htmlNodes = document.querySelectorAll('[data-i18n-html]');
@@ -104,7 +104,6 @@
       var p = pair.split(':'); EN[p[1]] = el.getAttribute(p[0]);
     });
   });
-  EN['lang.switch'] = 'Passer en français'; EN['lang.other'] = 'FR';
   EN['theme.toLight'] = 'Switch to light mode'; EN['theme.toDark'] = 'Switch to dark mode';
 
   function t(key, lang) { var d = lang === 'fr' ? FR : EN; return d[key] != null ? d[key] : EN[key]; }
@@ -119,13 +118,16 @@
       });
     });
     document.title = lang === 'fr' ? 'Oussama Chandoul — Ingénieur logiciel, Backend & IA' : 'Oussama Chandoul — Software Engineer, Backend & AI';
+    langButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     applyThemeLabel();
   }
 
-  document.getElementById('lang').addEventListener('click', function () {
-    var next = doc.lang === 'fr' ? 'en' : 'fr';
-    store('lang', next);
-    applyLang(next);
+  langButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.lang === doc.lang) return;
+      store('lang', b.dataset.lang);
+      applyLang(b.dataset.lang);
+    });
   });
 
   /* ---------------------------------------------------------------- theme */

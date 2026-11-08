@@ -107,6 +107,13 @@ body::before {
   transition: border-color .2s, transform .2s var(--ease);
 }
 .tool:hover { border-color: var(--line-2); }
+.langs { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+.langs button {
+  min-width: 36px; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; cursor: pointer;
+  font: 500 12.5px/1 var(--font-mono); color: var(--muted); background: transparent; transition: color .2s, background-color .2s;
+}
+.langs button:hover { color: var(--ink); }
+.langs button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
 .tool:active { transform: scale(.96); }
 .tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .tool .i-moon { fill: currentColor; stroke: none; }
