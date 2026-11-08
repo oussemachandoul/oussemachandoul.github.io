@@ -1,0 +1,314 @@
+<!doctype html>
+<!--
+  Design brief
+  1. Purpose  — a recruiter or client has a minute to judge whether Oussama can build backend + AI systems.
+                Lead them to proof fast: code, a runnable product, tests, numbers.
+  2. Mood     — dark editorial with a schematic, "control room" edge; a cool light mode. Ink, signal mint,
+                periwinkle. No warm cream, no orange.
+  3. Layout   — hero first; selected work as a bento grid (TimeForge as the wide flagship); experience as a
+                timeline; about + skills; one big contact line.
+  4. Motion   — staged reveals on scroll, a gently tilting product shot, the live agent trace in the hero.
+                Everything still when the system asks for reduced motion.
+  5. The one memorable thing — the hero shows an agent run instead of describing one: a question travels
+                through router → tools → reviewer → human approval, drawn as a graph next to its log.
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oussama Chandoul — Software Engineer, Backend & AI</title>
+  <meta name="description" content="Software engineer (ESPRIT 2026) building backend services and agentic AI systems: RAG, multi-agent LLM pipelines, guardrails and evaluation. Projects, experience and contact.">
+  <meta name="author" content="Oussama Chandoul">
+  <link rel="canonical" href="https://oussemachandoul.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oussama Chandoul — Software Engineer, Backend & AI">
+  <meta property="og:description" content="Agentic AI on real data, built like backend software. Projects, experience and contact.">
+  <meta property="og:url" content="https://oussemachandoul.github.io/">
+  <meta property="og:image" content="https://oussemachandoul.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090C11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    // theme and language before first paint (no flash)
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      d.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      d.lang = l || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work" data-i18n="skip">Skip to projects</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Oussama Chandoul — home">
+      <span class="mono-mark" aria-hidden="true">OC</span>
+      <span class="brand-name">Oussama Chandoul</span>
+    </a>
+    <nav aria-label="Sections" class="nav-links">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="tool lang" id="lang" type="button" aria-label="Passer en français" data-i18n-attr="aria-label:lang.switch"><span data-i18n="lang.other">FR</span></button>
+      <button class="tool" id="theme" type="button" aria-label="Switch to light mode" data-i18n-attr="aria-label:theme.toLight">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================== hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Software Engineer · Backend &amp; AI · open to remote</span></p>
+        <h1 id="hero-title" data-i18n-html="hero.title">Agentic AI on real data, <em>built like backend software.</em></h1>
+        <p class="lede" data-i18n="hero.lede">I'm Oussama Chandoul, a software engineer from ESPRIT (2026). I build RAG and multi-agent LLM systems with the habits of a backend engineer: guardrails, evaluation, tests and a human in the loop.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work"><span data-i18n="hero.cta">See the work</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="https://github.com/oussemachandoul" rel="me">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/oussama-chandoul-873956220" rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="trace reveal" aria-labelledby="trace-caption">
+        <div class="trace-head">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mono" data-i18n="trace.title">agent run · live trace</span>
+        </div>
+        <svg class="graph" viewBox="0 0 560 250" role="img" aria-labelledby="graph-title">
+          <title id="graph-title">A question goes to a router, then to retrieval and a database tool, then to a reviewer, then waits for human approval before the answer.</title>
+          <g class="edges">
+            <path id="e-q-r" d="M70 125 H136"/>
+            <path id="e-r-k" d="M214 125 C 240 125, 240 62, 268 62"/>
+            <path id="e-r-t" d="M214 125 C 240 125, 240 188, 268 188"/>
+            <path id="e-k-v" d="M352 62 C 380 62, 380 125, 404 125"/>
+            <path id="e-t-v" d="M352 188 C 380 188, 380 125, 404 125"/>
+            <path id="e-v-h" d="M470 125 C 500 125, 492 125, 512 125"/>
+          </g>
+          <g class="nodes">
+            <g class="node" id="n-q"><rect x="14" y="105" width="56" height="40" rx="10"/><text x="42" y="130">ask</text></g>
+            <g class="node" id="n-r"><rect x="136" y="105" width="78" height="40" rx="10"/><text x="175" y="130">router</text></g>
+            <g class="node" id="n-k"><rect x="268" y="42" width="84" height="40" rx="10"/><text x="310" y="67">retrieve</text></g>
+            <g class="node" id="n-t"><rect x="268" y="168" width="84" height="40" rx="10"/><text x="310" y="193">sql tool</text></g>
+            <g class="node" id="n-v"><rect x="404" y="105" width="66" height="40" rx="10"/><text x="437" y="130">review</text></g>
+            <g class="node human" id="n-h"><rect x="512" y="105" width="40" height="40" rx="20"/><text x="532" y="130">✓</text></g>
+          </g>
+          <circle class="pulse" r="5" cx="70" cy="125"/>
+        </svg>
+        <ol class="log mono" aria-live="off">
+          <li data-step="0"><b>ask</b><span data-i18n="trace.l0">"Which deadlines are at risk this week?"</span></li>
+          <li data-step="1"><b>router</b><span data-i18n="trace.l1">intent → risk report</span></li>
+          <li data-step="2"><b>retrieve</b><span data-i18n="trace.l2">3 tables, 2 business rules</span></li>
+          <li data-step="3"><b>sql tool</b><span data-i18n="trace.l3">read-only query checked · 12 rows</span></li>
+          <li data-step="4"><b>review</b><span data-i18n="trace.l4">answer grounded in the rows ✓</span></li>
+          <li data-step="5"><b>human</b><span data-i18n="trace.l5">approve before anything changes</span></li>
+        </ol>
+        <figcaption id="trace-caption" class="sr-only" data-i18n="trace.caption">Illustration of how the agent systems I build work: every step is visible, checked, and the last word belongs to a person.</figcaption>
+      </figure>
+
+      <ul class="facts reveal" aria-label="Key numbers" data-i18n-attr="aria-label:facts.label">
+        <li><strong>80%+</strong><span data-i18n="facts.f1">right answers on a 178-question benchmark, enterprise assistant at Sagemcom</span></li>
+        <li><strong>400+</strong><span data-i18n="facts.f2">database tables, fully on-premise, local LLMs</span></li>
+        <li><strong>150+</strong><span data-i18n="facts.f3">automated tests in TimeForge, my flagship open-source app</span></li>
+        <li><strong>3</strong><span data-i18n="facts.f4">working languages: Arabic, French, English</span></li>
+      </ul>
+    </section>
+
+    <!-- ================================================================== work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <header class="section-head reveal">
+        <p class="kicker mono">01</p>
+        <h2 id="work-title" data-i18n="work.title">Selected work</h2>
+        <p data-i18n="work.sub">Open source, runnable, tested. Each one shows a different part of the job.</p>
+      </header>
+
+      <div class="bento">
+        <!-- flagship -->
+        <article class="card flagship reveal" aria-labelledby="p-tf">
+          <div class="flag-copy">
+            <p class="tag mono" data-i18n="p.tf.tag">Flagship · full stack · AI copilot</p>
+            <h3 id="p-tf">TimeForge</h3>
+            <p data-i18n="p.tf.desc">Team work management with focus tracking, a When/If/Then automation engine and an AI copilot that acts only with your approval. Started as a six-person ESPRIT project; I rebuilt it end to end.</p>
+            <ul class="points">
+              <li data-i18n="p.tf.b1">Copilot with tools, citations and an approval step; works with Groq, Gemini, OpenRouter or a local Ollama model, with automatic fallback</li>
+              <li data-i18n="p.tf.b2">Access control on every endpoint, sessions you can revoke instantly, signed webhooks with SSRF protection</li>
+              <li data-i18n="p.tf.b3">117 API tests, 37 UI tests and 8 end-to-end walkthroughs, CI, a Docker Compose demo, French and English</li>
+            </ul>
+            <ul class="chips" aria-label="Stack">
+              <li>Angular 22</li><li>Spring Boot 4</li><li>MongoDB</li><li>WebSocket</li><li>LLM gateway</li><li>Three.js</li><li>Docker</li>
+            </ul>
+            <div class="links">
+              <a class="btn primary sm" href="https://github.com/oussemachandoul/TimeForge"><span data-i18n="code">Code</span> <span aria-hidden="true">↗</span></a>
+              <span class="hint mono" data-i18n="p.tf.try">docker compose up → “Try the demo”</span>
+            </div>
+          </div>
+          <div class="shot" data-tilt>
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>timeforge · dashboard</span></div>
+              <img src="assets/img/timeforge-dashboard.webp" width="1440" height="900" decoding="async"
+                   alt="TimeForge dashboard: open, due and overdue tasks, a ranked focus list, deadlines at risk and team notifications."
+                   data-i18n-attr="alt:p.tf.alt">
+            </div>
+            <img class="shot-2" src="assets/img/timeforge-focus.webp" width="1440" height="900" decoding="async"
+                 alt="TimeForge focus timer with its 3D chronosphere." data-i18n-attr="alt:p.tf.alt2">
+          </div>
+        </article>
+
+        <article class="card span-2 reveal" aria-labelledby="p-crew">
+          <p class="tag mono" data-i18n="p.crew.tag">Multi-agent · Python</p>
+          <h3 id="p-crew" data-i18n="p.crew.title">Agentic database assistant</h3>
+          <p data-i18n="p.crew.desc">Three cooperating agents (intent, query, answer) turn a plain-language question into a safe, read-only query over a SQLite database and explain the result. A public, from-scratch version of the pattern I built at work, runnable offline.</p>
+          <ul class="chips"><li>CrewAI</li><li>Groq / litellm</li><li>SQLite</li><li>pytest</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/crew" data-repo="crew"><span data-i18n="code">Code</span> ↗</a></div>
+        </article>
+
+        <article class="card reveal" aria-labelledby="p-job">
+          <p class="tag mono" data-i18n="p.job.tag">Agent · human in the loop</p>
+          <h3 id="p-job" data-i18n="p.job.title">Job-search agent</h3>
+          <p data-i18n="p.job.desc">Collects offers from public job APIs and feeds, filters and ranks them with an LLM, drafts tailored applications, and waits for my approval before anything is sent.</p>
+          <ul class="chips"><li>Python</li><li>LLM ranking</li><li>SQLite</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/job-agent" data-repo="job-agent"><span data-i18n="code">Code</span> ↗</a></div>
+        </article>
+
+        <article class="card reveal" aria-labelledby="p-studio">
+          <p class="tag mono" data-i18n="p.studio.tag">RAG · assistant</p>
+          <h3 id="p-studio" data-i18n="p.studio.title">StudioLab assistant</h3>
+          <p data-i18n="p.studio.desc">A question-answering assistant for a cloud studio's offer: retrieval over a knowledge base, an extractive model for precise answers and a generative model for the rest, with intent gating.</p>
+          <ul class="chips"><li>Flask</li><li>Transformers</li><li>RAG</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/studiolab-assistant" data-repo="studiolab-assistant"><span data-i18n="code">Code</span> ↗</a></div>
+        </article>
+
+        <article class="card reveal" aria-labelledby="p-fin">
+          <p class="tag mono" data-i18n="p.fin.tag">Backend · reliability</p>
+          <h3 id="p-fin" data-i18n="p.fin.title">Financial event processor</h3>
+          <p data-i18n="p.fin.desc">Ingests financial events exactly once: a state machine rejects illegal transitions, idempotency keys stop duplicates, and a transactional outbox publishes changes atomically.</p>
+          <ul class="chips"><li>Java</li><li>Spring Boot</li><li>JPA</li><li>Outbox</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/finance" data-repo="finance"><span data-i18n="code">Code</span> ↗</a></div>
+        </article>
+
+        <article class="card reveal" aria-labelledby="p-cat">
+          <p class="tag mono" data-i18n="p.cat.tag">Microservices · security</p>
+          <h3 id="p-cat" data-i18n="p.cat.title">Secured catalogue service</h3>
+          <p data-i18n="p.cat.desc">My part of a team Spring Cloud shop: the catalogue microservice, Keycloak (OAuth2) security and JWT checks at the gateway, behind service discovery and central config.</p>
+          <ul class="chips"><li>Spring Cloud</li><li>Keycloak</li><li>Gateway</li><li>Docker</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/catalogue-service" data-repo="catalogue-service"><span data-i18n="code">Code</span> ↗</a></div>
+        </article>
+
+        <article class="card span-2 reveal" aria-labelledby="p-trade">
+          <p class="tag mono" data-i18n="p.trade.tag">ML · data pipeline · MLOps</p>
+          <h3 id="p-trade" data-i18n="p.trade.title">News-sentiment trading signals</h3>
+          <p data-i18n="p.trade.desc">Ingests financial news, scores sentiment with FinBERT (or a lexicon fallback), turns it into trading signals and serves them through an API and a dashboard, with scheduled pipelines, containers and CI.</p>
+          <ul class="chips"><li>FastAPI</li><li>FinBERT</li><li>Prefect</li><li>Streamlit</li><li>Docker / K8s</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/trading" data-repo="trading"><span data-i18n="code">Code</span> ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== experience -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <header class="section-head reveal">
+        <p class="kicker mono">02</p>
+        <h2 id="exp-title" data-i18n="exp.title">Experience</h2>
+        <p data-i18n="exp.sub">Company code stays private; here is what I built and what it achieved.</p>
+      </header>
+
+      <ol class="timeline">
+        <li class="role reveal">
+          <div class="when mono"><span data-i18n="exp.s.when">Jan – Sep 2026</span><span>Tunis</span></div>
+          <div class="what">
+            <h3><span data-i18n="exp.s.role">AI Engineer, final-year internship</span> · Sagemcom</h3>
+            <p class="case" data-i18n="exp.s.case">Agentic RAG assistant over enterprise data</p>
+            <ul class="points">
+              <li data-i18n="exp.s.b1">Fully on-premise assistant (local LLMs with Ollama) that lets non-technical staff ask questions in plain French over an internal platform of 400+ tables.</li>
+              <li data-i18n="exp.s.b2">Hybrid retrieval of tables, business rules and verified examples; an intent router, tool-calling ReAct agents, a reviewer agent and four parallel candidates reconciled by majority vote.</li>
+              <li data-i18n="exp.s.b3">An evaluation harness of 178 questions graded automatically drove every change: over 80% right answers, and a redesign that regressed was caught and dropped.</li>
+              <li data-i18n="exp.s.b4">Guardrails for production: read-only query guard (syntax-tree checks, allow-list, dry runs) with 40+ security tests, single sign-on, tamper-evident audit log; unhandled LLM errors down from 18% to under 2%.</li>
+              <li data-i18n="exp.s.b5">Also: a map-reduce LLM pipeline that turns 50K+ tokens of R&amp;D data into executive reports, 60% faster with the parallel map phase.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>Ollama</li><li>RAG</li><li>Tool calling</li><li>MySQL</li><li>Flask</li><li>pytest</li></ul>
+          </div>
+        </li>
+        <li class="role reveal">
+          <div class="when mono"><span data-i18n="exp.f.when">Oct 2024 – Jun 2025</span><span data-i18n="remote">Remote</span></div>
+          <div class="what">
+            <h3><span data-i18n="exp.f.role">Backend Developer, freelance</span> · <span data-i18n="exp.f.co">SaaS platform</span></h3>
+            <ul class="points">
+              <li data-i18n="exp.f.b1">Built three Spring Boot microservices (12 REST endpoints), the transactional core of a SaaS with 500+ daily active users.</li>
+              <li data-i18n="exp.f.b2">Cut API response time by 65% and moved deployment from a 45-minute manual process to 8 minutes with GitHub Actions and Docker.</li>
+            </ul>
+            <ul class="chips"><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>Redis</li><li>Docker</li><li>GitHub Actions</li></ul>
+          </div>
+        </li>
+        <li class="role reveal">
+          <div class="when mono"><span data-i18n="exp.i.when">Feb – Aug 2024</span><span>Tunis</span></div>
+          <div class="what">
+            <h3><span data-i18n="exp.i.role">Data Scientist, freelance</span> · Inkyfada</h3>
+            <ul class="points">
+              <li data-i18n="exp.i.b1">Built and A/B-tested a recommendation engine (collaborative + content-based): +18% click-through for 50K+ monthly readers.</li>
+              <li data-i18n="exp.i.b2">Engagement anomaly detection that flagged 30% more under-performing articles in its first month.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>scikit-learn</li><li>FAISS</li><li>NLP</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================================================================== about -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <header class="section-head reveal">
+        <p class="kicker mono">03</p>
+        <h2 id="about-title" data-i18n="about.title">About</h2>
+      </header>
+      <div class="about">
+        <div class="about-text reveal">
+          <p data-i18n="about.p1">I came to software from mechanical engineering: three years at ENIT with CAD and simulation (SolidWorks, CATIA, Abaqus) before a software engineering degree at ESPRIT. It left me with a habit I keep: a system is not done until it has been measured.</p>
+          <p data-i18n="about.p2">That is how I build AI: benchmarks before opinions, guardrails before demos, and a person who approves before the system acts. I am looking for a backend or AI engineering role, remote or in Tunis.</p>
+          <dl class="edu">
+            <div><dt>ESPRIT</dt><dd data-i18n="about.esprit">Engineering degree, software engineering · 2023 – 2026</dd></div>
+            <div><dt>ENIT</dt><dd data-i18n="about.enit">Mechanical engineering studies (CAD / FEA) · 2020 – 2023</dd></div>
+            <div><dt data-i18n="about.certs">Certifications</dt><dd><a href="https://www.credly.com/go/7RXMrBT4">AWS Cloud Foundations ↗</a> · NVIDIA DLI: Deep Learning, Anomaly Detection</dd></div>
+          </dl>
+        </div>
+        <div class="skills reveal" role="list" aria-label="Skills" data-i18n-attr="aria-label:about.skills">
+          <div class="skill" role="listitem"><h3 data-i18n="sk.ai">LLM &amp; AI</h3><p data-i18n="sk.ai.v">RAG &amp; embeddings, tool calling, ReAct and multi-agent orchestration, evaluation harnesses, guardrails, Ollama and OpenAI-compatible APIs</p></div>
+          <div class="skill" role="listitem"><h3>Backend</h3><p data-i18n="sk.be.v">Java (Spring Boot, JPA), Python (FastAPI, Flask), REST, WebSocket, microservices, OAuth2 / SSO</p></div>
+          <div class="skill" role="listitem"><h3 data-i18n="sk.data">Data &amp; ML</h3><p data-i18n="sk.data.v">MySQL, MongoDB, PostgreSQL, Redis, scikit-learn, pandas, recommender systems, anomaly detection</p></div>
+          <div class="skill" role="listitem"><h3 data-i18n="sk.ops">Delivery</h3><p data-i18n="sk.ops.v">Docker, GitHub Actions, Linux, testing at every level (unit, integration, end-to-end), Angular on the front end</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="reveal">
+        <p class="kicker mono">04</p>
+        <h2 id="contact-title" data-i18n-html="contact.title">Building something with LLMs <em>that has to be right?</em></h2>
+        <p data-i18n="contact.sub">I answer every message, in English, French or Arabic.</p>
+        <a class="mail" href="mailto:oussamachandoul21@gmail.com">oussamachandoul21@gmail.com</a>
+        <div class="cta">
+          <a class="btn ghost" href="https://github.com/oussemachandoul" rel="me">GitHub ↗</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/oussama-chandoul-873956220" rel="me">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Oussama Chandoul</span>
+    <span data-i18n="foot">Hand-written HTML, CSS and JavaScript · no tracking</span>
+    <a href="https://github.com/oussemachandoul/oussemachandoul.github.io" data-i18n="foot.src">Source ↗</a>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

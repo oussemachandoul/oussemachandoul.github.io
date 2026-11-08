@@ -1,0 +1,14 @@
+# oussemachandoul.github.io
+
+Source of my portfolio: <https://oussemachandoul.github.io>.
+
+Plain HTML, CSS and JavaScript, no build step and no tracking. English and French (follows the browser,
+switchable), light and dark mode, readable without JavaScript, still when the system asks for reduced motion.
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+- `index.html`: the page (English text)
+- `assets/js/site.js`: French text, language and theme switches, scroll reveals, the animated agent trace
+- `assets/css/site.css`: design tokens and layout
