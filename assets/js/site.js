@@ -53,7 +53,7 @@
     'p.fin.desc': 'Fait passer des instructions financières par un cycle de vie strict à 8 états. Chaque changement et son événement outbox sont validés dans une seule transaction, un relais les publie avec relances, les doublons sont détectés même en concurrence, et chaque étape appartient à un rôle. 36 tests d’intégration.',
     'p.cat.tag': 'Microservices · sécurité',
     'p.cat.title': 'Service catalogue sécurisé',
-    'p.cat.desc': 'Ma partie d’une boutique Spring Cloud réalisée en équipe : le microservice catalogue, la sécurité Keycloak (OAuth2) et la vérification JWT à la passerelle, derrière la découverte de services et la configuration centralisée.',
+    'p.cat.desc': 'Le microservice catalogue que j’ai développé dans un projet e-commerce en équipe, extrait pour se lancer en une commande. Une Spring Cloud Gateway vérifie les jetons Keycloak ; le service, trouvé via un Eureka protégé par mot de passe, les revérifie et applique les rôles admin et manager. 56 tests couvrent toute la matrice 401 / 403 sans Keycloak en marche.',
     'p.trade.tag': 'ML · pipeline de données · MLOps',
     'p.trade.title': 'Signaux de trading par sentiment',
     'p.trade.desc': 'Un pipeline de bout en bout qui transforme des titres d’actualité financière en signaux BUY / SELL / HOLD explicables : FinBERT (ou un lexique intégré sans PyTorch) note chaque titre, un contrôle de tendance du prix le confirme, et chaque signal est stocké avec sa justification et la provenance des données. Une API typée, un tableau de bord et un flow Prefect partagent les mêmes étapes ; fonctionne hors ligne, 39 tests, images Docker testées en CI. Projet pédagogique, pas un conseil financier.',
