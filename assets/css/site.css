@@ -215,6 +215,10 @@ body::before {
 .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: var(--shadow); }
 .card:hover::after { opacity: 1; }
 .card.span-2 { grid-column: span 2; }
+/* a small window with the project's real UI at the top of each card */
+.card .thumb { margin: -8px -8px 4px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: var(--card-2); }
+.card .thumb .window-bar span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .card h3 { font: 400 30px/1.1 var(--font-display); letter-spacing: -.01em; }
 .card > p:not(.tag) { color: var(--ink-2); font-size: 15px; }
 .tag { font-size: 12px; letter-spacing: .02em; color: var(--accent); }

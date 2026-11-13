@@ -170,46 +170,71 @@
         </article>
 
         <article class="card span-2 reveal" aria-labelledby="p-crew">
+          <div class="thumb">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>crewai-db-assistant · web</span></div>
+            <img src="assets/img/crew-guards.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="The web UI refusing “drop the customers table”: the SQL validator blocks it at the first layer, and the engine layers are never reached." data-i18n-attr="alt:p.crew.alt">
+          </div>
           <p class="tag mono" data-i18n="p.crew.tag">Multi-agent · Python</p>
           <h3 id="p-crew" data-i18n="p.crew.title">Agentic database assistant</h3>
-          <p data-i18n="p.crew.desc">Three CrewAI agents route a plain-English question, write the query and explain the result. Model-written SQL must pass four layers before it touches data: a statement validator, a read-only connection, a database-engine authorizer that permits reads only, and time and row limits. Every step falls back to fixed rules without a key; 63 offline tests. A public, from-scratch version of the pattern I built at work.</p>
-          <ul class="chips"><li>CrewAI</li><li>LiteLLM / Groq</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
+          <p data-i18n="p.crew.desc">Three CrewAI agents route a plain-English question, write the query and explain the result. Model-written SQL must pass four layers before it touches data: a statement validator, a read-only connection, a database-engine authorizer that permits reads only, and time and row limits. A React web UI shows the verdict of every check, the SQL, the rows and the agent trace. Every step falls back to fixed rules without a key; 101 offline tests and 12 UI tests. A public, from-scratch version of the pattern I built at work.</p>
+          <ul class="chips"><li>CrewAI</li><li>LiteLLM / Groq</li><li>SQLite</li><li>FastAPI</li><li>React + TypeScript</li><li>pytest</li></ul>
           <div class="links"><a class="link" href="https://github.com/oussemachandoul/crewai-db-assistant" data-repo="crewai-db-assistant"><span data-i18n="code">Code</span> ↗</a>
             <button type="button" class="link demo-btn" data-demo="demo-crew"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
         <article class="card reveal" aria-labelledby="p-job">
+          <div class="thumb">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>job-agent · review</span></div>
+            <img src="assets/img/job-review.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="The review queue: four drafts waiting, one open in the editor with Approve and Reject; Mark as sent stays locked until a draft is approved." data-i18n-attr="alt:p.job.alt">
+          </div>
           <p class="tag mono" data-i18n="p.job.tag">Agent · human in the loop</p>
           <h3 id="p-job" data-i18n="p.job.title">Job-search agent</h3>
-          <p data-i18n="p.job.desc">Pulls offers from six public job APIs and feeds (plus Upwork’s official API), removes duplicates across sources, ranks them with an LLM (or a keyword fallback) and drafts applications. Nothing leaves without my approval: the data layer itself refuses any other path. 30 tests, runs offline.</p>
-          <ul class="chips"><li>Python</li><li>litellm / Groq</li><li>SQLite</li><li>pytest</li></ul>
+          <p data-i18n="p.job.desc">Pulls offers from six public job APIs and feeds (plus Upwork’s official API), removes duplicates across sources, ranks them with an LLM (or a keyword fallback) and drafts applications. Nothing leaves without my approval, in the web review queue or the CLI: the data layer itself refuses any other path. 57 tests and 23 UI tests, runs offline.</p>
+          <ul class="chips"><li>Python</li><li>litellm / Groq</li><li>SQLite</li><li>FastAPI</li><li>React</li></ul>
           <div class="links"><a class="link" href="https://github.com/oussemachandoul/job-agent" data-repo="job-agent"><span data-i18n="code">Code</span> ↗</a>
             <button type="button" class="link demo-btn" data-demo="demo-job"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
         <article class="card reveal" aria-labelledby="p-fin">
+          <div class="thumb">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>event processor · console</span></div>
+            <img src="assets/img/fin-console.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="The operations console on one event: its lifecycle, each state change with the outbox row it wrote and when the relay published it, and only the moves the signed-in role may make." data-i18n-attr="alt:p.fin.alt">
+          </div>
           <p class="tag mono" data-i18n="p.fin.tag">Backend · reliability</p>
           <h3 id="p-fin" data-i18n="p.fin.title">Financial event processor</h3>
-          <p data-i18n="p.fin.desc">Moves financial instructions through a strict 8-state lifecycle. Each change and its outbox event commit in one transaction, a relay publishes them with retries, duplicates are caught even under concurrent requests, and each step belongs to one role. 36 integration tests.</p>
-          <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Outbox</li></ul>
+          <p data-i18n="p.fin.desc">Moves financial instructions through a strict 8-state lifecycle. Each change and its outbox event commit in one transaction, a relay publishes them with retries, duplicates are caught even under concurrent requests, and each step belongs to one role. An operations console shows each event’s timeline and outbox rows. 47 integration tests and 43 UI tests.</p>
+          <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Outbox</li><li>React</li></ul>
           <div class="links"><a class="link" href="https://github.com/oussemachandoul/financial-event-processor" data-repo="financial-event-processor"><span data-i18n="code">Code</span> ↗</a>
             <button type="button" class="link demo-btn" data-demo="demo-fin"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
-        <article class="card span-2 reveal" aria-labelledby="p-cat">
-          <p class="tag mono" data-i18n="p.cat.tag">Microservices · security</p>
-          <h3 id="p-cat" data-i18n="p.cat.title">Secured catalogue service</h3>
-          <p data-i18n="p.cat.desc">The catalogue microservice I built in a team e-commerce project, extracted to run with one command. A Spring Cloud Gateway checks Keycloak tokens; the service, found through a password-protected Eureka, checks them again and enforces admin and manager roles. 56 tests cover the full 401 / 403 matrix without a running Keycloak.</p>
-          <ul class="chips"><li>Spring Cloud</li><li>Keycloak</li><li>Eureka</li><li>PostgreSQL</li><li>Docker</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/spring-cloud-catalogue-service" data-repo="spring-cloud-catalogue-service"><span data-i18n="code">Code</span> ↗</a>
-            <button type="button" class="link demo-btn" data-demo="demo-cat"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
+        <article class="card span-2 reveal" aria-labelledby="p-shop">
+          <div class="thumb">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>medina market · shop</span></div>
+            <img src="assets/img/shop-storefront.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="The shop’s catalogue: search, categories, prices and stock badges, each product with a generated illustration." data-i18n-attr="alt:p.shop.alt">
+          </div>
+          <p class="tag mono" data-i18n="p.shop.tag">Microservices · full stack · security</p>
+          <h3 id="p-shop" data-i18n="p.shop.title">Spring Cloud e-commerce</h3>
+          <p data-i18n="p.shop.desc">A team project at ESPRIT, brought together and finished: eight Spring Boot services behind a Spring Cloud Gateway, Eureka and Keycloak, and a React + TypeScript storefront. Checkout reserves the stock all or nothing, payment charges the server’s total (Stripe test mode), sellers publish their own products, and admins run promotions, orders and roles. My teammates’ services keep their git history. 227 service tests and 67 UI tests.</p>
+          <ul class="chips"><li>Spring Cloud</li><li>Keycloak</li><li>React + TypeScript</li><li>PostgreSQL</li><li>MongoDB</li><li>WebSocket</li><li>Docker</li></ul>
+          <div class="links"><a class="link" href="https://github.com/oussemachandoul/spring-cloud-ecommerce" data-repo="spring-cloud-ecommerce"><span data-i18n="code">Code</span> ↗</a>
+            <button type="button" class="link demo-btn" data-demo="demo-shop"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
         <article class="card span-2 reveal" aria-labelledby="p-trade">
+          <div class="thumb">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>news-sentiment-signals · dashboard</span></div>
+            <img src="assets/img/trade-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="The React dashboard on AMZN: a BUY signal with its reason, its inputs and data sources, and the close against its 20-day average." data-i18n-attr="alt:p.trade.alt">
+          </div>
           <p class="tag mono" data-i18n="p.trade.tag">ML · data pipeline · MLOps</p>
           <h3 id="p-trade" data-i18n="p.trade.title">News-sentiment trading signals</h3>
-          <p data-i18n="p.trade.desc">An end-to-end pipeline that turns financial headlines into explainable BUY / SELL / HOLD signals: FinBERT (or a built-in lexicon without PyTorch) scores each headline, a price-trend check confirms it, and every signal is stored with its reason and data provenance. A typed API, a dashboard and a Prefect flow share the same steps; runs offline, 39 tests, its API image smoke-tested in CI. Educational, not financial advice.</p>
-          <ul class="chips"><li>FastAPI</li><li>FinBERT</li><li>Prefect</li><li>Streamlit</li><li>SQLAlchemy</li><li>Docker</li></ul>
+          <p data-i18n="p.trade.desc">An end-to-end pipeline that turns financial headlines into explainable BUY / SELL / HOLD signals: FinBERT (or a built-in lexicon without PyTorch) scores each headline, a price-trend check confirms it, and every signal is stored with its reason and data provenance. A typed API, a React dashboard and a Prefect flow share the same steps; runs offline, 62 tests and 60 UI tests, and CI starts the containers to check the API and the dashboard. Educational, not financial advice.</p>
+          <ul class="chips"><li>FastAPI</li><li>FinBERT</li><li>Prefect</li><li>React + TypeScript</li><li>SQLAlchemy</li><li>Docker</li></ul>
           <div class="links"><a class="link" href="https://github.com/oussemachandoul/news-sentiment-signals" data-repo="news-sentiment-signals"><span data-i18n="code">Code</span> ↗</a>
             <button type="button" class="link demo-btn" data-demo="demo-trade"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
@@ -415,7 +440,13 @@ $ pytest -q
 ...............................................................          [100%]
 63 passed in 5.21s</code></pre>
       </div>
-      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python main.py --demo   # offline, no key</code></p>
+      <div class="demo-shots">
+        <figure class="wide">
+          <img src="assets/img/crew-guards.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The web UI without a key: “drop the customers table” is written out as SQL so the guards can be seen refusing it; the validator blocks it at the first layer." data-i18n-attr="alt:demo.crew.cap1">
+          <figcaption data-i18n="demo.crew.cap1">The web UI without a key: “drop the customers table” is written out as SQL so the guards can be seen refusing it; the validator blocks it at the first layer.</figcaption>
+        </figure>
+      </div>
+      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python main.py --demo   # offline, no key · docker compose up --build → http://127.0.0.1:8711</code></p>
     </div>
   </dialog>
 
@@ -467,7 +498,17 @@ error: cannot move offer from &#x27;drafted&#x27; to &#x27;submitted&#x27;
 $ python main.py --sample submitted 587f44e2
 Marked as submitted.</code></pre>
       </div>
-      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python main.py --sample run   # offline, no key</code></p>
+      <div class="demo-shots">
+        <figure class="wide">
+          <img src="assets/img/job-review.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The review queue: edit, approve or reject each draft. “Mark as sent” stays locked until the draft is approved." data-i18n-attr="alt:demo.job.cap1">
+          <figcaption data-i18n="demo.job.cap1">The review queue: edit, approve or reject each draft. “Mark as sent” stays locked until the draft is approved.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="assets/img/job-matches.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Matches: each offer’s 0–100 score, how it was made skill by skill, and the hard filters it passed." data-i18n-attr="alt:demo.job.cap2">
+          <figcaption data-i18n="demo.job.cap2">Matches: each offer’s 0–100 score, how it was made skill by skill, and the hard filters it passed.</figcaption>
+        </figure>
+      </div>
+      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python main.py --sample run   # offline, no key · docker compose up --build → http://127.0.0.1:8721</code></p>
     </div>
   </dialog>
 
@@ -516,15 +557,25 @@ HTTP 200  cefd5b16-442a-4416-9aa2-a5de02129f34  CLOSED
 $ grep &quot;Published outbox.*aggregateId=$ID&quot; app.log | grep -o &#x27;FE_[A-Z_]*&#x27; | paste -sd&#x27; &#x27;
 FE_INGESTED FE_VALIDATED FE_ENRICHED FE_ENTITLEMENT_REQUESTED FE_EXECUTED FE_CLOSED</code></pre>
       </div>
-      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run</code></p>
+      <div class="demo-shots">
+        <figure class="wide">
+          <img src="assets/img/fin-console.webp" width="1440" height="900" loading="lazy" decoding="async" alt="One event in the console: its lifecycle, each state change with its outbox row and relay time, and the moves allowed to the signed-in role." data-i18n-attr="alt:demo.fin.cap1">
+          <figcaption data-i18n="demo.fin.cap1">One event in the console: its lifecycle, each state change with its outbox row and relay time, and the moves allowed to the signed-in role.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="assets/img/fin-events.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Every instruction with its state; filter by state or search by instruction or account." data-i18n-attr="alt:demo.fin.cap2">
+          <figcaption data-i18n="demo.fin.cap2">Every instruction with its state; filter by state or search by instruction or account.</figcaption>
+        </figure>
+      </div>
+      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run → http://localhost:8080</code></p>
     </div>
   </dialog>
 
-  <dialog class="demo" id="demo-cat" aria-labelledby="demo-cat-t">
+  <dialog class="demo" id="demo-shop" aria-labelledby="demo-shop-t">
     <div class="demo-head">
       <div>
-        <p class="tag mono" data-i18n="demo.kicker">Recorded 8 Nov 2026 · fresh clone · output trimmed, never edited</p>
-        <h3 id="demo-cat-t" data-i18n="p.cat.title">Secured catalogue service</h3>
+        <p class="tag mono" data-i18n="demo.kicker13">Recorded 13 Nov 2026 · fresh clone · output trimmed, never edited</p>
+        <h3 id="demo-shop-t" data-i18n="p.shop.title">Spring Cloud e-commerce</h3>
       </div>
       <div class="demo-tools">
         <button type="button" class="demo-replay" data-i18n="demo.replay">Replay</button>
@@ -532,39 +583,89 @@ FE_INGESTED FE_VALIDATED FE_ENRICHED FE_ENTITLEMENT_REQUESTED FE_EXECUTED FE_CLO
       </div>
     </div>
     <div class="demo-body">
-      <p class="demo-note" data-i18n="demo.cat.note">One command starts Keycloak, Eureka, the gateway, the service and PostgreSQL. Then every call from the README and a few more: anyone can read, a manager can write but not delete, only an admin deletes, the reader can never write, and forged tokens stop at the gateway. Eureka itself sits behind a password.</p>
+      <p class="demo-note" data-i18n="demo.shop.note">A fresh clone and one command start the eight services, the gateway, Eureka, Keycloak, both databases, Mailpit and the shop, in about two minutes. Then scripts/demo.sh goes through every flow by API: a new sign-up is only ever a customer, another user’s address or order answers 404, the cart re-reads catalogue prices, the payment charges the order’s own total, and the order ends paid with three e-mails in Mailpit. The screenshots show the same flows in the browser.</p>
       <div class="term">
-        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>bash · spring-cloud-catalogue-service</span></div>
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>bash · spring-cloud-ecommerce</span></div>
         <pre tabindex="0" aria-label="Terminal session" data-i18n-attr="aria-label:demo.term"><code>$ ./scripts/init-env.sh
 Created .env with random passwords (readable only by you).
 Demo user passwords: grep DEMO_ .env
 $ docker compose up -d --build --wait
 …
- Container catalogue-gateway-1  Healthy
+ Container shop-mongo-1  Healthy
+ Container shop-ui-1  Healthy
+(up in 122 s)
 $ ./scripts/demo.sh --matrix
-METHOD PORT/PATH                     CALLER           STATUS
-GET    :8080/api/catalogue/items     anonymous        200 OK
-POST   :8080/api/catalogue/items     anonymous        401 Unauthorized
-POST   :8080/api/catalogue/items     manager          201 Created
-       Location: http://localhost:8080/api/catalogue/items/4
-DELETE :8080/api/catalogue/items/4   manager          403 Forbidden
-PUT    :8080/api/catalogue/items/4   manager          200 OK
-GET    :8080/api/catalogue/items/4   reader           200 OK
-POST   :8080/api/catalogue/items     reader           403 Forbidden
-PUT    :8080/api/catalogue/items/4   reader           403 Forbidden
-DELETE :8080/api/catalogue/items/4   reader           403 Forbidden
-DELETE :8080/api/catalogue/items/4   catalogue-admin  204 No Content
-GET    :8080/api/catalogue/items/4   anonymous        404 Not Found
-POST   :8080/api/catalogue/items     manager          400 Bad Request
-POST   :8080/api/catalogue/items     garbage          401 Unauthorized
-POST   :8080/api/catalogue/items     tampered         401 Unauthorized
-GET    :8761/eureka/apps             anonymous        401
-GET    :8761/eureka/apps             eureka           200
-       registered: GATEWAY (UP), CATALOGUE-SERVICE (UP)
-GET    :8080/actuator/health         anonymous        200 OK
+METHOD PORT/PATH                                    CALLER    STATUS
+GET    :8080/api/catalogue/items                   anonymous 200 OK
+GET    :8080/api/payments/config                   anonymous 200 OK
+       payment mode: simulated
+POST   :8080/api/catalogue/items                   anonymous 401 Unauthorized
+POST   :8080/api/catalogue/items                   manager   201 Created
+DELETE :8080/api/catalogue/items/19                manager   403 Forbidden
+DELETE :8080/api/catalogue/items/19                admin     204 No Content
+POST   :8080/api/catalogue/items                   garbage   401 Unauthorized
+POST   :8080/api/catalogue/items                   tampered  401 Unauthorized
+POST   :8080/api/auth/register                     anonymous 201 Created
+       token shopper-232626: user=shopper-232626 realm_roles=customer,user lifetime=300s
+GET    :8080/api/auth/users                        shopper   403 Forbidden
+…
+GET    :8080/api/customers/me/addresses/bdd139a7-c67c-491a-b4e5-fe8e7e86b1e0 shopper   404 Not Found
+POST   :8080/api/reviews                           shopper   201 Created
+POST   :8080/api/reviews                           shopper   409 Conflict
+…
+POST   :8080/api/cart/items                        customer  200 OK
+       line: Ceramic pour-over coffee set x2 at 34.9 EUR (catalogue price)
+PUT    :8080/api/cart/promo                        customer  200 OK
+       subtotal 69.8, discount 6.98, VAT 12.56, total 75.38 EUR
+POST   :8080/api/orders                            customer  201 Created
+       order 6af78e983365665b8787fd64: status PENDING_PAYMENT, total 75.38 EUR
+GET    :8080/api/orders/6af78e983365665b8787fd64   shopper   404 Not Found
+POST   :8080/api/catalogue/stock/release           admin     403 Forbidden
+POST   :8080/api/payments                          shopper   404 Not Found
+POST   :8080/api/payments                          customer  201 Created
+       payment SIMULATED: amount 75.38 EUR
+POST   :8080/api/payments/9dc0b9ea-88ea-437e-b3c4-317f2b50b09a/confirm customer  200 OK
+GET    :8080/api/orders/6af78e983365665b8787fd64   customer  200 OK
+       order status: PAID
+GET    :8080/api/notifications/me/unread-count     customer  200 OK
+       unread notifications: 3
+GET    :8125/api/v1/search?query=to:demo-customer@example.com mailpit   200 OK
+       e-mails to demo-customer in Mailpit: 3
+…
+POST   :8080/api/seller/products/6af78e9b58476d3c4da4c0e3/publish seller    200 OK
+GET    :8080/api/catalogue/items/20                anonymous 200 OK
+       catalogue item 20 sold by demo-seller
+…
+POST   :8080/api/auth/users/shopper-232626/roles   admin     204 No Content
+DELETE :8080/api/auth/users/shopper-232626/roles/seller admin     204 No Content
+GET    :8761/eureka/apps                           anonymous 401
+GET    :8761/eureka/apps                           eureka    200
+       registered: AUTH-SERVICE (UP), CART-SERVICE (UP), CATALOGUE-SERVICE (UP), CUSTOMER-SERVICE (UP), GATEWAY (UP), NOTIFICATION-SERVICE (UP), PAYMENT-SERVICE (UP), REVIEW-SERVICE (UP), SELLER-SERVICE (UP)
 All status codes as expected.</code></pre>
       </div>
-      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>./scripts/init-env.sh &amp;&amp; docker compose up -d --build --wait</code></p>
+      <div class="demo-shots">
+        <figure class="wide">
+          <img src="assets/img/shop-storefront.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The catalogue: 18 demo products with generated illustrations, search, categories and stock." data-i18n-attr="alt:demo.shop.cap1">
+          <figcaption data-i18n="demo.shop.cap1">The catalogue: 18 demo products with generated illustrations, search, categories and stock.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/shop-cart.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cart with a promo code: the discount, VAT and total come from the cart service." data-i18n-attr="alt:demo.shop.cap2">
+          <figcaption data-i18n="demo.shop.cap2">Cart with a promo code: the discount, VAT and total come from the cart service.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/shop-paid.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Simulated payment done; the notification service pushes the confirmation live." data-i18n-attr="alt:demo.shop.cap3">
+          <figcaption data-i18n="demo.shop.cap3">Simulated payment done; the notification service pushes the confirmation live.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/shop-seller.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A seller’s product, published to the catalogue with its live stock." data-i18n-attr="alt:demo.shop.cap4">
+          <figcaption data-i18n="demo.shop.cap4">A seller’s product, published to the catalogue with its live stock.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/shop-roles.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Admin: sign-up only creates customers; seller and manager are granted here, admin never." data-i18n-attr="alt:demo.shop.cap5">
+          <figcaption data-i18n="demo.shop.cap5">Admin: sign-up only creates customers; seller and manager are granted here, admin never.</figcaption>
+        </figure>
+      </div>
+      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>./scripts/init-env.sh &amp;&amp; docker compose up -d --build --wait → http://localhost:3100</code></p>
     </div>
   </dialog>
 
@@ -610,11 +711,11 @@ $ curl -s &quot;localhost:8000/signals?symbol=AMZN&amp;limit=1&quot; | python -m
       </div>
       <div class="demo-shots">
         <figure class="wide">
-          <img src="assets/img/signals-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Streamlit dashboard: the signal, its reason, provenance, and the close against its 20-day average." data-i18n-attr="alt:demo.trade.cap1">
-          <figcaption data-i18n="demo.trade.cap1">Streamlit dashboard: the signal, its reason, provenance, and the close against its 20-day average.</figcaption>
+          <img src="assets/img/trade-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="React dashboard: the signal, its reason, its inputs and data sources, and the close against its 20-day average." data-i18n-attr="alt:demo.trade.cap1">
+          <figcaption data-i18n="demo.trade.cap1">React dashboard: the signal, its reason, its inputs and data sources, and the close against its 20-day average.</figcaption>
         </figure>
       </div>
-      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python -m backend.pipeline AAPL MSFT NVDA TSLA AMZN</code></p>
+      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python -m backend.pipeline AAPL MSFT NVDA TSLA AMZN · docker compose -f infra/docker-compose.yml up --build → http://localhost:8080</code></p>
     </div>
   </dialog>
   <!-- demos:end -->
