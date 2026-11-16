@@ -183,7 +183,7 @@
             <button type="button" class="link demo-btn" data-demo="demo-crew"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
-        <article class="card reveal" aria-labelledby="p-job">
+        <article class="card span-2 reveal" aria-labelledby="p-job">
           <div class="thumb">
             <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>job-agent · review</span></div>
             <img src="assets/img/job-review.webp" width="1440" height="900" loading="lazy" decoding="async"
@@ -197,7 +197,7 @@
             <button type="button" class="link demo-btn" data-demo="demo-job"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
-        <article class="card reveal" aria-labelledby="p-fin">
+        <article class="card span-2 reveal" aria-labelledby="p-fin">
           <div class="thumb">
             <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>event processor · console</span></div>
             <img src="assets/img/fin-console.webp" width="1440" height="900" loading="lazy" decoding="async"
@@ -225,19 +225,6 @@
             <button type="button" class="link demo-btn" data-demo="demo-shop"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
 
-        <article class="card span-2 reveal" aria-labelledby="p-trade">
-          <div class="thumb">
-            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>news-sentiment-signals · dashboard</span></div>
-            <img src="assets/img/trade-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async"
-                 alt="The React dashboard on AMZN: a BUY signal with its reason, its inputs and data sources, and the close against its 20-day average." data-i18n-attr="alt:p.trade.alt">
-          </div>
-          <p class="tag mono" data-i18n="p.trade.tag">ML · data pipeline · MLOps</p>
-          <h3 id="p-trade" data-i18n="p.trade.title">News-sentiment trading signals</h3>
-          <p data-i18n="p.trade.desc">An end-to-end pipeline that turns financial headlines into explainable BUY / SELL / HOLD signals: FinBERT (or a built-in lexicon without PyTorch) scores each headline, a price-trend check confirms it, and every signal is stored with its reason and data provenance. A typed API, a React dashboard and a Prefect flow share the same steps; runs offline, 62 tests and 60 UI tests, and CI starts the containers to check the API and the dashboard. Educational, not financial advice.</p>
-          <ul class="chips"><li>FastAPI</li><li>FinBERT</li><li>Prefect</li><li>React + TypeScript</li><li>SQLAlchemy</li><li>Docker</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/news-sentiment-signals" data-repo="news-sentiment-signals"><span data-i18n="code">Code</span> ↗</a>
-            <button type="button" class="link demo-btn" data-demo="demo-trade"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
-        </article>
       </div>
     </section>
 
@@ -669,55 +656,6 @@ All status codes as expected.</code></pre>
     </div>
   </dialog>
 
-  <dialog class="demo" id="demo-trade" aria-labelledby="demo-trade-t">
-    <div class="demo-head">
-      <div>
-        <p class="tag mono" data-i18n="demo.kicker">Recorded 8 Nov 2026 · fresh clone · output trimmed, never edited</p>
-        <h3 id="demo-trade-t" data-i18n="p.trade.title">News-sentiment trading signals</h3>
-      </div>
-      <div class="demo-tools">
-        <button type="button" class="demo-replay" data-i18n="demo.replay">Replay</button>
-        <button type="button" class="demo-close" aria-label="Close" data-i18n-attr="aria-label:demo.close" autofocus>✕</button>
-      </div>
-    </div>
-    <div class="demo-body">
-      <p class="demo-note" data-i18n="demo.trade.note">Five tickers through the pipeline: every signal carries its reason and its data sources, and the API returns the same record. On the dashboard, AMZN is a BUY because sentiment is above +0.10 and the close is above its 20-day average.</p>
-      <div class="term">
-        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>bash · news-sentiment-signals</span></div>
-        <pre tabindex="0" aria-label="Terminal session" data-i18n-attr="aria-label:demo.term"><code>$ python -m backend.pipeline AAPL MSFT NVDA TSLA AMZN | cut -d&#x27; &#x27; -f5-
-AAPL HOLD | sentiment +0.23 disagrees with trend (close 468.43 &lt; SMA20 468.77) | …
-MSFT HOLD | sentiment +0.00 is neutral (within +-0.10); close 341.15 &lt; SMA20 354.77 | …
-NVDA HOLD | sentiment +0.38 disagrees with trend (close 160.80 &lt; SMA20 166.92) | …
-TSLA SELL | sentiment -0.47 &lt; -0.10 and close 141.29 &lt; SMA20 145.87 | …
-AMZN BUY | sentiment +0.25 &gt; +0.10 and close 183.98 &gt; SMA20 178.55 | …
-
-$ curl -s &quot;localhost:8000/signals?symbol=AMZN&amp;limit=1&quot; | python -m json.tool
-[
-    {
-        &quot;id&quot;: 5,
-        &quot;symbol&quot;: &quot;AMZN&quot;,
-        &quot;ts&quot;: &quot;2026-11-08T16:30:47.561248Z&quot;,
-        &quot;action&quot;: &quot;BUY&quot;,
-        &quot;reason&quot;: &quot;sentiment +0.25 &gt; +0.10 and close 183.98 &gt; SMA20 178.55&quot;,
-        &quot;sentiment_score&quot;: 0.25,
-        &quot;n_articles&quot;: 4,
-        &quot;price&quot;: 183.98,
-        &quot;sma&quot;: 178.5475,
-        &quot;sentiment_model&quot;: &quot;lexicon-v1&quot;,
-        &quot;news_source&quot;: &quot;sample&quot;,
-        &quot;price_source&quot;: &quot;synthetic&quot;
-    }
-]</code></pre>
-      </div>
-      <div class="demo-shots">
-        <figure class="wide">
-          <img src="assets/img/trade-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="React dashboard: the signal, its reason, its inputs and data sources, and the close against its 20-day average." data-i18n-attr="alt:demo.trade.cap1">
-          <figcaption data-i18n="demo.trade.cap1">React dashboard: the signal, its reason, its inputs and data sources, and the close against its 20-day average.</figcaption>
-        </figure>
-      </div>
-      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python -m backend.pipeline AAPL MSFT NVDA TSLA AMZN · docker compose -f infra/docker-compose.yml up --build → http://localhost:8080</code></p>
-    </div>
-  </dialog>
   <!-- demos:end -->
 
   <footer class="foot mono">
