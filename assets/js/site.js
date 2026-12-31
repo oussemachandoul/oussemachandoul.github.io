@@ -12,7 +12,7 @@
     'theme.toLight': 'Passer en mode clair', 'theme.toDark': 'Passer en mode sombre',
     'hero.eyebrow': 'Ingénieur IA & backend · Tunis · français, anglais, arabe',
     'hero.title': 'Je construis des chatbots et des agents IA qui travaillent sur vos données, <em>et le backend sécurisé qui va avec.</em>',
-    'hero.lede': 'Je suis Oussama Chandoul, ingénieur à Tunis (diplôme d’ingénieur ESPRIT, 2026). Vous recevez un système vérifiable : les réponses citent leurs sources, les changements attendent votre accord et le code est livré avec ses tests.',
+    'hero.lede': 'Je suis Oussama Chandoul, ingénieur logiciel à Tunis. Vous recevez un système vérifiable : les réponses citent leurs sources, les changements attendent votre accord et le code est livré avec ses tests.',
     'hero.cta': 'Voir mes projets',
     'svc.title': 'Ce que je peux construire pour vous',
     'svc.sub': 'Trois types de mission, séparément ou ensemble.',
