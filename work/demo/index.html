@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help-centre chatbot demo — Oussama Chandoul</title>
+  <meta name="description" content="Try a chatbot that answers customer questions from a shop’s help pages, in English and French, and shows its sources. The shop is fictional.">
+  <link rel="canonical" href="https://oussemachandoul.github.io/work/demo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Help-centre chatbot demo — Oussama Chandoul">
+  <meta property="og:description" content="Try a chatbot that answers customer questions from a shop’s help pages, in English and French, and shows its sources. The shop is fictional.">
+  <meta property="og:url" content="https://oussemachandoul.github.io/work/demo/">
+  <meta property="og:image" content="https://oussemachandoul.github.io/assets/img/og-work.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090C11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    // follow the system theme
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <script src="demo.js" defer></script>
+</head>
+<!-- data-api: address of the backend on Render, without a slash at the end. Empty = saved examples only. -->
+<body class="work-page demo-page" data-api="https://medina-help-demo.onrender.com">
+  <a class="skip" href="#examples">Skip to saved examples</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="../" aria-label="Oussama Chandoul — back to my work">
+      <span class="mono-mark" aria-hidden="true">OC</span>
+      <span class="brand-name">Oussama Chandoul</span>
+    </a>
+    <nav aria-label="Sections" class="nav-links">
+      <a href="#live">Try it</a>
+      <a href="#examples">Saved examples</a>
+      <a href="#accuracy">Accuracy</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn primary sm" href="https://www.upwork.com/freelancers/~01f561e7e95a0621cc" rel="noopener">Message me on Upwork</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="live" aria-labelledby="hero-title">
+      <div class="intro">
+      <h1 id="hero-title">A help-centre chatbot <em>that shows its sources.</em></h1>
+      <p class="lede">Ask in English or French. It answers from 16 help pages only, and says so when the answer is not there.</p>
+      <p class="fiction"><strong>Medina Market is a fictional shop.</strong> Its prices, delivery times and rules were made up for this demo.</p>
+      </div>
+      <div class="panel">
+        <h2 class="sr-only">Try it</h2>
+        <p class="state" id="state" role="status" data-state="off">The live demo needs JavaScript. The saved examples below work without it.</p>
+        <form class="ask" id="ask">
+          <label for="question">Your question</label>
+          <div class="ask-row">
+            <textarea id="question" name="question" maxlength="300" rows="2" required disabled autocomplete="off"
+                      placeholder="Can I return a gift?" aria-describedby="privacy"></textarea>
+            <button class="btn primary" type="submit" disabled>Ask</button>
+          </div>
+          <div class="ask-notes">
+            <span id="privacy">Questions go to an outside AI provider, Cloudflare. This demo does not store them. Please do not enter personal data.</span>
+            <span id="count" aria-hidden="true">0 / 300</span>
+          </div>
+        </form>
+        <div class="reply" id="reply" aria-live="polite"></div>
+        <!-- moves to the list below when the visitor asks a first question -->
+        <div id="starter">
+        <article>
+          <p class="tag">Saved example</p>
+          <h3 class="asked" lang="en">The battery of my headphones is getting weak after 18 months. Is that covered?</h3>
+          <p class="answer" lang="en">No, it is not covered. After 12 months, a slow loss of battery life is considered normal wear <span class="ref">[1]</span>.</p>
+          <div class="sources">
+            <details>
+              <summary><b>[1]</b>Warranty: what is covered and for how long › Batteries<i>page in English</i></summary>
+              <p lang="en">The battery of the wireless headphones is covered for 12 months, not 2 years. It counts as faulty if it holds less than 70% of its original playing time. After 12 months, a slow loss of battery life is normal wear.</p>
+            </details>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples" aria-labelledby="examples-title">
+      <div class="section-head">
+        <h2 id="examples-title">More saved examples</h2>
+        <p>Real answers from this system, saved on 31 December 2026. Open a source to read the page behind the answer.</p>
+      </div>
+      <div class="examples" id="example-list">
+        <article class="panel">
+          <p class="tag">Saved example</p>
+          <h3 class="asked" lang="en">If I return one item out of three, do I get the delivery fee back?</h3>
+          <p class="answer" lang="en">No, the delivery fees are not refunded if you only return part of the order <span class="ref">[1]</span>.</p>
+          <div class="sources">
+            <details>
+              <summary><b>[1]</b>Remboursements › Frais de livraison<i>page in French</i></summary>
+              <p lang="fr">Si vous retournez toute la commande, nous remboursons aussi la livraison, au prix de la livraison standard. Le supplément de la livraison express n'est pas remboursé. Si vous ne retournez qu'une partie de la commande, les frais de livraison ne sont pas remboursés.</p>
+            </details>
+          </div>
+        </article>
+        <article class="panel">
+          <p class="tag">Saved example</p>
+          <h3 class="asked" lang="fr">Vous livrez au Maroc ?</h3>
+          <p class="answer" lang="fr">Non, nous ne livrons pas au Maroc <span class="ref">[1]</span>. Nous livrons uniquement en Tunisie, en France, en Belgique, en Allemagne, en Italie et en Espagne <span class="ref">[1]</span>.</p>
+          <div class="sources">
+            <details>
+              <summary><b>[1]</b>Delivery options, times and prices › Where we deliver<i>page in English</i></summary>
+              <p lang="en">Medina Market delivers to Tunisia, France, Belgium, Germany, Italy and Spain. We do not deliver to other countries. We do not deliver to PO boxes.</p>
+            </details>
+          </div>
+        </article>
+        <article class="panel">
+          <p class="tag">Saved example</p>
+          <h3 class="asked" lang="fr">On m'a offert un article commandé début décembre. Je peux le rendre fin janvier ?</h3>
+          <p class="answer" lang="fr">Oui, vous pouvez le rendre. Les commandes passées entre le 15 novembre et le 24 décembre peuvent être retournées jusqu'au 31 janvier <span class="ref">[1]</span>. Le bénéficiaire du cadeau peut effectuer le retour avec le numéro de commande <span class="ref">[1]</span>. Le remboursement sera effectué sous forme de carte cadeau <span class="ref">[1]</span>.</p>
+          <div class="sources">
+            <details>
+              <summary><b>[1]</b>Returns policy › End of year gifts<i>page in English</i></summary>
+              <p lang="en">Orders placed between 15 November and 24 December can be returned until 31 January, or until the normal return period ends, whichever is later. This also applies to headphones. A gift can be returned by the person who received it, with the order number. The refund is then paid as a gift card.</p>
+            </details>
+          </div>
+        </article>
+        <article class="panel">
+          <p class="tag">Saved example</p>
+          <h3 class="asked" lang="en">How much does the cast-iron skillet weigh?</h3>
+          <p class="answer" lang="en">I don't find this in the documents.</p>
+          <p class="small">The pages say nothing about the weight, so the chatbot says so instead of guessing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="accuracy" aria-labelledby="accuracy-title">
+      <div class="section-head">
+        <h2 id="accuracy-title">Accuracy</h2>
+      </div>
+      <div class="panel">
+        <p class="score">35 of 39 questions right</p>
+        <p>25 of 29 questions with an answer in the pages, and 10 of 10 where the right reply is “I don’t find this in the documents”.</p>
+        <p>Tested on 31 December 2026. Each question was asked 3 times and counts only if all 3 answers are correct. Two AI assistants graded the answers. One of them also built the system. I approved the final grades.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Test results by group">
+          <table class="results">
+            <thead><tr><td></td><th scope="col">15 from a separate assistant</th><th scope="col">25 from a separate session</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Correct answer</th><td>11 of 11</td><td>14 of 18</td></tr>
+              <tr><th scope="row">Correct “I don’t find this in the documents”</th><td>3 of 3</td><td>7 of 7</td></tr>
+              <tr><th scope="row">Right source shown</th><td>11 of 11</td><td>17 of 18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>What it got wrong</h3>
+        <ul class="points">
+          <li><b>Can a wool throw go in the washing machine and the dryer?</b> It said “I don’t find this in the documents.” The page says to dry-clean it and never tumble dry wool.</li>
+          <li><b>Can I exchange a jacket I received three weeks ago?</b> It explained how, but left out the 30-day limit. The customer had about a week left.</li>
+          <li><b>Does the warranty start again on a replaced lamp?</b> It rightly said no, but got a detail wrong: the 3 months of extra cover depend on the time left, not on the length of the original warranty.</li>
+          <li><b>Can I remove one item after paying?</b> It said to cancel the whole order, but not that this is impossible once it has shipped.</li>
+        </ul>
+        <h3>How the test was done</h3>
+        <ul class="points">
+          <li>Both groups of questions were written by AI, not by a person or by the session that built the system.</li>
+          <li>One of the 15 is left out of the score, because it repeats a question about a missed delivery that was used while building the search. The chatbot answered it correctly. This was decided before any answer was graded.</li>
+          <li>The system was frozen before the test and has not changed since.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact" id="hire" aria-labelledby="hire-title">
+      <div>
+        <h2 id="hire-title">Want this for your own documents? <em>Tell me about it.</em></h2>
+        <p>Send me a short description on Upwork. I reply in English, French or Arabic.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://www.upwork.com/freelancers/~01f561e7e95a0621cc" rel="noopener">Message me on Upwork <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="../">See my other work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Oussama Chandoul</span>
+    <span>Hand-written HTML, CSS and JavaScript · no tracking</span>
+  </footer>
+</body>
+</html>

@@ -118,6 +118,30 @@
       </header>
 
       <div class="cases">
+        <article class="card flagship study" aria-labelledby="cs-help">
+          <div class="flag-copy">
+            <p class="tag mono">RAG chatbot · personal project</p>
+            <h3 id="cs-help">Help chatbot: answers from your pages, with the source</h3>
+            <dl class="cs">
+              <div><dt>Problem</dt><dd>Customers ask the same questions about delivery, returns and warranty. The answers are already on the help pages, but people do not find them. A chatbot that guesses would be worse than none.</dd></div>
+              <div><dt>What I built</dt><dd>A chatbot for a fictional shop, Medina Market. It answers in English or French from 16 help pages, even when the page is in the other language. Each answer shows the section it comes from. When the pages do not have the answer, it says so. If the AI service is down, it still shows the closest sections.</dd></div>
+              <div><dt>Result</dt><dd>I froze the system, then tested it on 39 questions it had never seen. Each was asked three times and counts only if all three answers are right. It got 35 of 39 right, and correctly said “I don’t find this” 10 times out of 10. The four mistakes: one answer it did not find, two that left out a condition, and one wrong warranty detail. Two AI assistants graded the answers. One of them also built the system. I approved the final grades.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Stack">
+              <li>Python</li><li>FastAPI</li><li>Cloudflare Workers AI</li><li>Gemma</li><li>Docker</li><li>pytest</li>
+            </ul>
+            <div class="links"><a class="btn primary sm" href="demo/">Try the live demo</a>
+              <span class="hint mono">The demo can take about a minute to start. Saved examples show right away.</span></div>
+          </div>
+          <div class="shot">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>medina market · help chatbot</span></div>
+              <img src="../assets/img/help-chatbot.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Help chatbot demo: a customer question, the answer, and the help page section it comes from.">
+            </div>
+          </div>
+        </article>
+
         <article class="card flagship study" aria-labelledby="cs-tf">
           <div class="flag-copy">
             <p class="tag mono">AI agent · personal project</p>

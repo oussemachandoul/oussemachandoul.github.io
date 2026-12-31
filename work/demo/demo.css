@@ -1,0 +1,95 @@
+/* The help-centre demo. Colours, type and buttons come from site.css. */
+.demo-page .hero { align-items: start; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding-top: 40px; padding-bottom: 8px; scroll-margin-top: 60px; }
+.demo-page .hero h1 { font-size: clamp(40px, 4.4vw, 60px); }
+.demo-page .section { padding-top: 64px; }
+.demo-page .section-head { grid-template-columns: 1fr; margin-bottom: 28px; }
+.fiction {
+  display: inline-block; margin-top: 22px; padding: 10px 14px; border-radius: 12px; font-size: 15px;
+  color: var(--ink-2); background: var(--violet-soft); border: 1px solid var(--line-2);
+}
+.fiction strong { color: var(--ink); font-weight: 500; }
+
+.panel { padding: 26px; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); }
+.panel + .panel { margin-top: 16px; }
+
+.state { position: relative; padding-left: 20px; min-height: 32px; font-size: 15px; color: var(--ink-2); }
+.state::before { content: ''; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.state[data-state="waking"]::before { background: var(--violet); animation: soft 1.4s ease-in-out infinite; }
+.state[data-state="ready"]::before { background: var(--accent); }
+@keyframes soft { 50% { opacity: .25; } }
+.ask textarea::placeholder { color: var(--muted); opacity: 1; }
+.state button {
+  display: inline-block; margin-left: 6px;
+  font: 500 14px/1 var(--font-body); color: var(--accent); background: none; border: 0; padding: 9px 4px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+
+.ask { display: grid; gap: 10px; margin-top: 18px; }
+.ask label { font-weight: 500; }
+.ask-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
+.ask textarea {
+  width: 100%; min-height: 76px; padding: 13px 15px; resize: vertical; border-radius: 12px; border: 1px solid var(--muted);
+  background: var(--bg-2); color: var(--ink); font: 400 16px/1.5 var(--font-body);
+}
+.ask textarea:disabled, .ask .btn:disabled { opacity: .55; cursor: not-allowed; }
+.ask .btn:disabled { transform: none; box-shadow: none; }
+.ask-notes { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+.ask-notes span:last-child { flex: none; font-family: var(--font-mono); font-size: 13px; }
+
+.reply:not(:empty) { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+.asked { font-weight: 500; overflow-wrap: anywhere; }
+.answer { margin-top: 8px; font-size: 17px; color: var(--ink-2); max-width: 68ch; }
+.answer .ref { font: 500 12.5px/1 var(--font-mono); color: var(--accent); }
+.sources { display: grid; gap: 8px; margin-top: 16px; }
+.sources details { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+.sources summary { padding: 12px 14px; cursor: pointer; font-size: 14.5px; color: var(--ink-2); }
+.sources summary b { font: 500 12.5px/1 var(--font-mono); color: var(--accent); margin-right: 6px; }
+.sources summary i { font: 400 12.5px/1 var(--font-mono); color: var(--muted); margin-left: 6px; }
+.sources details p { padding: 0 14px 14px; font-size: 14.5px; color: var(--ink-2); white-space: pre-line; max-width: 70ch; }
+.small { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+#starter:not(:empty) { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+#starter .tag { font-family: var(--font-mono); margin-bottom: 4px; }
+.examples { display: grid; gap: 16px; }
+.examples .tag { margin-bottom: 10px; font-family: var(--font-mono); }
+.score { font: 400 34px/1.1 var(--font-display); color: var(--accent); margin-bottom: 14px; }
+#accuracy h3 { margin-top: 24px; font-size: 17px; font-weight: 500; }
+.table-wrap { overflow-x: auto; margin-top: 18px; }
+.results { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 15px; text-align: left; }
+.results th, .results td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; }
+.results thead th { color: var(--muted); font-size: 13.5px; }
+.results tbody td { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+.panel .points { margin-top: 14px; max-width: 72ch; }
+
+@media (max-width: 1020px) {
+  .demo-page .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 720px) {
+  .demo-page .hero { padding-top: 12px; gap: 16px; }
+  .demo-page .hero h1 { font-size: clamp(27px, 8.6vw, 34px); margin-bottom: 8px; }
+  .demo-page .lede { font-size: 15px; line-height: 1.45; }
+  .fiction { margin-top: 10px; padding: 7px 11px; font-size: 13.5px; line-height: 1.45; }
+  .results th, .results td { padding-right: 9px; }
+  .results tbody td { font-size: 13px; }
+  .ask { gap: 7px; margin-top: 8px; }
+  .ask-notes { font-size: 13px; line-height: 1.4; }
+  .ask textarea { min-height: 48px; height: 48px; padding: 10px 12px; }
+  #starter:not(:empty) { margin-top: 12px; padding-top: 12px; }
+  .state { min-height: 0; }
+  .asked { line-height: 1.35; }
+  .panel { padding: 14px 16px; border-radius: var(--radius-md); }
+  .ask-row { gap: 8px; }
+  .ask .btn { min-height: 48px; padding-inline: 16px; }
+  .demo-page .section { padding-top: 48px; }
+}
+/* small phones: keep the saved example on the first screen */
+@media (max-width: 380px) {
+  .demo-page .hero { padding-top: 4px; gap: 10px; }
+  .fiction { margin-top: 6px; padding: 5px 10px; font-size: 12.5px; line-height: 1.4; }
+  .ask label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ask-notes { font-size: 12px; line-height: 1.35; gap: 10px; }
+  .ask-notes span:last-child { font-size: 11.5px; }
+  #starter:not(:empty) { margin-top: 8px; padding-top: 8px; }
+  #starter .tag { margin-bottom: 0; }
+  #starter .asked { font-size: 15.5px; margin: 0; }
+}
