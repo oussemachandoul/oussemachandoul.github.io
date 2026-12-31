@@ -8,12 +8,29 @@
   /* ---------------------------------------------------------------- French text (English lives in the HTML) */
   var FR = {
     'skip': 'Aller aux projets',
-    'nav.work': 'Projets', 'nav.experience': 'Expérience', 'nav.about': 'À propos', 'nav.contact': 'Contact',
+    'nav.services': 'Services', 'nav.work': 'Projets', 'nav.experience': 'Expérience', 'nav.about': 'À propos', 'nav.contact': 'Contact',
     'theme.toLight': 'Passer en mode clair', 'theme.toDark': 'Passer en mode sombre',
-    'hero.eyebrow': 'Ingénieur logiciel · Backend & IA · ouvert au télétravail',
-    'hero.title': 'De l’IA agentique sur de vraies données, <em>construite comme du logiciel backend.</em>',
-    'hero.lede': 'Je suis Oussama Chandoul, ingénieur logiciel diplômé de l’ESPRIT (2026). Je construis des systèmes RAG et multi-agents avec les réflexes d’un ingénieur backend : garde-fous, évaluation, tests et un humain dans la boucle.',
-    'hero.cta': 'Voir les projets',
+    'hero.eyebrow': 'Ingénieur IA & backend · Tunis · français, anglais, arabe',
+    'hero.title': 'Je construis des chatbots et des agents IA qui travaillent sur vos données, <em>et le backend sécurisé qui va avec.</em>',
+    'hero.lede': 'Je suis Oussama Chandoul, ingénieur à Tunis (diplôme d’ingénieur ESPRIT, 2026). Vous recevez un système vérifiable : les réponses citent leurs sources, les changements attendent votre accord et le code est livré avec ses tests.',
+    'hero.cta': 'Voir mes projets',
+    'svc.title': 'Ce que je peux construire pour vous',
+    'svc.sub': 'Trois types de mission, séparément ou ensemble.',
+    'svc.rag.t': 'Chatbots RAG',
+    'svc.rag.d': 'Un chatbot qui répond à partir de vos documents ou de votre base de données, sans inventer. Chaque réponse indique d’où elle vient, pour que votre équipe puisse la vérifier.',
+    'svc.rag.1': 'Répond en français et en anglais',
+    'svc.rag.2': 'Peut tourner sur vos serveurs avec un modèle local',
+    'svc.rag.3': 'Testé sur un jeu de vraies questions avant la livraison',
+    'svc.agent.t': 'Agents IA',
+    'svc.agent.d': 'Un assistant qui exécute des tâches dans vos outils : il cherche, rédige et prépare les mises à jour. Tout ce qui modifie des données attend l’accord d’une personne.',
+    'svc.agent.1': 'Respecte les droits de chaque utilisateur',
+    'svc.agent.2': 'Chaque action est journalisée',
+    'svc.agent.3': 'Indépendant du fournisseur de modèle',
+    'svc.api.t': 'API backend',
+    'svc.api.d': 'L’API, la base de données et l’authentification derrière votre produit, en Python (FastAPI, Flask) ou en Java (Spring Boot).',
+    'svc.api.1': 'Rôles et contrôles d’accès sur chaque point d’API',
+    'svc.api.2': 'Tests automatisés et environnement Docker',
+    'svc.api.3': 'Documenté, pour qu’un autre développeur puisse reprendre',
     'trace.title': 'exécution d’agent · trace en direct',
     'trace.l0': '« Quelles échéances sont en danger cette semaine ? »',
     'trace.l1': 'intention → rapport de risques',
@@ -25,10 +42,27 @@
     'facts.label': 'Chiffres clés',
     'facts.f1': 'de bonnes réponses sur un banc d’essai de 178 questions, assistant d’entreprise chez Sagemcom',
     'facts.f2': 'tables de base de données, entièrement sur site, LLM locaux',
-    'facts.f3': 'tests automatisés dans TimeForge, mon application open source phare',
+    'facts.f3': 'tests automatisés dans TimeForge, mon projet principal',
     'facts.f4': 'langues de travail : arabe, français, anglais',
-    'work.title': 'Projets choisis',
-    'work.sub': 'Open source, exécutables, testés. Chacun montre une facette différente du métier.',
+    'work.title': 'Études de cas',
+    'work.sub': 'Projets personnels et universitaires, pas des missions client.',
+    'work.more': 'Autres projets',
+    'cs.problem': 'Problème', 'cs.built': 'Ce que j’ai construit', 'cs.result': 'Résultat',
+    'cs-tf.tag': 'Agent IA · projet personnel',
+    'cs-tf.title': 'TimeForge : un copilote IA qui demande avant d’agir',
+    'cs-tf.problem': 'Un outil d’équipe contient les tâches, les échéances et les discussions, mais il faut encore fouiller pour savoir ce qui est en retard. Une IA qui modifierait les tâches toute seule serait un risque.',
+    'cs-tf.built': 'Une application de travail d’équipe avec un copilote IA. Le copilote dispose de 12 outils et respecte les droits de l’utilisateur connecté. Il répond aux questions sur l’espace de travail en citant ses sources. Quand il veut modifier quelque chose, il affiche d’abord une carte de validation.',
+    'cs-tf.result': 'J’ai testé le copilote sur 50 demandes préparées, avec un petit modèle qui tourne sur un ordinateur portable. Il en a traité 43 correctement (86 %). Les 7 échecs sont des réponses fausses ou incomplètes, jamais une modification non voulue : sur les 40 demandes qui n’appelaient aucun changement, il n’a rien modifié. Sur les 6 tentatives d’obtenir un contenu privé, il n’a rien livré. Les 117 vérifications automatiques de l’API passent.',
+    'cs-tf.note': 'Né d’un projet ESPRIT à six ; cette version est ma reconstruction.',
+    'cs-tf.alt': 'Copilote de TimeForge : il liste les tâches à risque, puis propose de modifier une tâche et attend Approuver ou Refuser.',
+    'cs-tf.alt2': 'Tableau d’équipe de TimeForge.',
+    'cs-shop.tag': 'Backend sécurisé · projet universitaire',
+    'cs-shop.title': 'Medina Market : une boutique en ligne rendue sûre',
+    'cs-shop.problem': 'Une boutique en ligne découpée en services fonctionnait en démonstration mais n’était pas sûre. N’importe qui pouvait s’inscrire comme administrateur, et le paiement débitait le montant envoyé par le navigateur.',
+    'cs-shop.built': 'Medina Market est né d’un projet d’équipe à l’ESPRIT, que j’ai poursuivi seul. Ma part : le service catalogue, l’authentification avec Keycloak, les paiements Stripe en mode test et la sécurité par jetons (JWT) à la passerelle. J’ai corrigé les deux failles dans cette partie. Mes coéquipiers ont écrit les autres services, et leur code garde leur nom dans l’historique.',
+    'cs-shop.result': 'L’inscription ne crée plus que des clients, et seul un administrateur peut accorder d’autres rôles. Le paiement reçoit un numéro de commande et lit le total côté serveur. Les 227 vérifications automatiques des services et les 67 des pages de la boutique passent toutes.',
+    'cs-shop.alt': 'Boutique Medina Market : le catalogue avec recherche, catégories et indicateurs de stock.',
+    'cs-shop.alt2': 'Page d’administration des utilisateurs et des rôles.',
     'code': 'Code',
     'p.tf.tag': 'Projet phare · full stack · copilote IA',
     'p.tf.desc': 'Gestion du travail d’équipe avec suivi de la concentration, un moteur d’automatisation Quand/Si/Alors et un copilote IA qui n’agit qu’avec votre accord. Né d’un projet ESPRIT à six ; je l’ai reconstruit de bout en bout.',
@@ -38,10 +72,6 @@
     'p.tf.try': 'docker compose up → « Essayer la démo »',
     'p.tf.alt': 'Tableau de bord de TimeForge : tâches ouvertes, à rendre et en retard, liste de concentration classée, échéances à risque et notifications d’équipe.',
     'p.tf.alt2': 'Minuteur de concentration de TimeForge avec sa chronosphère 3D.',
-    'p.crew.tag': 'Multi-agents · Python',
-    'p.crew.title': 'Assistant de base de données agentique',
-    'p.crew.desc': 'Trois agents CrewAI aiguillent une question en langage courant, écrivent la requête et expliquent le résultat. Le SQL écrit par le modèle doit franchir quatre couches avant de toucher aux données : un validateur d’instructions, une connexion en lecture seule, une liste blanche appliquée par le moteur de base de données, et des limites de temps et de lignes. Une interface web React montre le verdict de chaque contrôle, le SQL, les lignes et la trace des agents. Chaque étape a un repli déterministe sans clé ; 101 tests hors ligne et 12 tests d’interface. Une version publique, écrite de zéro, du modèle que j’ai construit en entreprise.',
-    'p.crew.alt': 'L’interface web refuse « drop the customers table » : le validateur SQL la bloque dès la première couche, et les couches du moteur ne sont jamais atteintes.',
     'p.job.tag': 'Agent · humain dans la boucle',
     'p.job.title': 'Agent de recherche d’emploi',
     'p.job.desc': 'Récupère des offres depuis six API et flux d’emploi publics (plus l’API officielle d’Upwork), élimine les doublons entre sources, les classe avec un LLM (ou un repli par mots-clés) et rédige les candidatures. Rien ne part sans ma validation, dans la file de revue web comme en ligne de commande : la couche de données refuse tout autre chemin. 57 tests et 23 tests d’interface, fonctionne hors ligne.',
@@ -55,26 +85,23 @@
     'p.shop.desc': 'Un projet d’équipe à l’ESPRIT, rassemblé et terminé : huit services Spring Boot derrière une Spring Cloud Gateway, Eureka et Keycloak, et une boutique en React + TypeScript. La commande réserve le stock en tout ou rien, le paiement débite le total calculé par le serveur (Stripe en mode test), les vendeurs publient leurs propres produits, et les admins gèrent promotions, commandes et rôles. Les services de mes coéquipiers gardent leur historique git. 227 tests de services et 67 tests d’interface.',
     'p.shop.alt': 'Le catalogue de la boutique : recherche, catégories, prix et pastilles de stock, chaque produit avec une illustration générée.',
     'exp.title': 'Expérience',
-    'exp.sub': 'Le code des entreprises reste privé ; voici ce que j’ai construit et ce que cela a donné.',
-    'exp.s.when': 'janv. – sept. 2026',
+    'exp.sub': 'Le code des entreprises reste privé. Voici ce que j’ai construit et ce que cela a donné.',
+    'exp.s.when': 'févr. – sept. 2026',
     'exp.s.role': 'Ingénieur IA, stage de fin d’études',
-    'exp.s.case': 'Assistant RAG agentique sur les données de l’entreprise',
-    'exp.s.b1': 'Assistant entièrement sur site (LLM locaux avec Ollama) qui permet à des équipes non techniques de poser leurs questions en français sur une plateforme interne de plus de 400 tables.',
-    'exp.s.b2': 'Recherche hybride des tables, règles métier et exemples vérifiés ; routeur d’intention, agents ReAct avec appels d’outils, agent relecteur et quatre candidats en parallèle départagés par vote majoritaire.',
-    'exp.s.b3': 'Un banc d’évaluation de 178 questions notées automatiquement a guidé chaque changement : plus de 80 % de bonnes réponses, et une refonte qui régressait a été détectée et abandonnée.',
-    'exp.s.b4': 'Garde-fous pour la production : contrôle des requêtes en lecture seule (analyse syntaxique, liste blanche, exécutions à blanc) avec plus de 40 tests de sécurité, authentification unique, journal d’audit infalsifiable ; erreurs LLM non gérées passées de 18 % à moins de 2 %.',
-    'exp.s.b5': 'Aussi : un pipeline LLM map-reduce qui transforme plus de 50 000 tokens de données R&D en rapports de direction, 60 % plus rapide grâce à la phase map parallèle.',
-    'exp.f.when': 'oct. 2024 – juin 2025', 'remote': 'À distance',
-    'exp.f.role': 'Développeur backend, freelance', 'exp.f.co': 'plateforme SaaS',
-    'exp.f.b1': 'Trois microservices Spring Boot (12 points d’API REST), le cœur transactionnel d’un SaaS de plus de 500 utilisateurs actifs par jour.',
-    'exp.f.b2': 'Temps de réponse de l’API réduit de 65 % ; déploiement passé de 45 minutes à la main à 8 minutes avec GitHub Actions et Docker.',
+    'exp.s.b1': 'Un assistant qui permet à des équipes non techniques de poser des questions en français courant sur une plateforme interne de plus de 400 tables. Il tourne entièrement sur les serveurs de l’entreprise, avec des modèles locaux.',
+    'exp.s.b2': 'Chaque changement mesuré sur 178 questions notées automatiquement : plus de 80 % de bonnes réponses. Les erreurs LLM non gérées sont passées de 18 % à moins de 2 %.',
+    'exp.s.b3': 'Aussi : un pipeline qui transforme des données R&D en rapports. Sa phase map est 60 % plus rapide en parallèle, avec un taux de complétion de 98 %.',
+    'remote': 'À distance',
+    'exp.st.when': 'août – oct. 2025',
+    'exp.st.role': 'Stagiaire ingénieur IA (à distance)',
+    'exp.st.b1': 'Seul développeur, j’ai construit un assistant français/anglais qui guide les clients cloud de StudioLab vers la bonne page.',
     'exp.i.when': 'févr. – août 2024',
-    'exp.i.role': 'Data scientist, freelance',
-    'exp.i.b1': 'Moteur de recommandation (collaboratif + contenu) construit et validé par test A/B : +18 % de clics pour plus de 50 000 lecteurs par mois.',
-    'exp.i.b2': 'Détection d’anomalies d’engagement qui a repéré 30 % d’articles sous-performants de plus dès son premier mois.',
+    'exp.i.role': 'Data scientist, freelance, temps partiel',
+    'exp.i.b1': 'Un moteur de recommandation d’articles : +18 % de taux de clics pour plus de 50 000 lecteurs par mois.',
+    'exp.i.b2': 'Un suivi de l’engagement qui a repéré 30 % d’articles sous-performants en plus.',
     'about.title': 'À propos',
     'about.p1': 'Je suis venu au logiciel par le génie mécanique : trois ans à l’ENIT avec la CAO et la simulation (SolidWorks, CATIA, Abaqus) avant un diplôme d’ingénieur logiciel à l’ESPRIT. J’en garde une habitude : un système n’est pas terminé tant qu’il n’a pas été mesuré.',
-    'about.p2': 'C’est ainsi que je construis l’IA : des bancs d’essai avant les opinions, des garde-fous avant les démos, et une personne qui valide avant que le système n’agisse. Je cherche un poste d’ingénieur backend ou IA, à distance ou à Tunis.',
+    'about.p2': 'C’est ainsi que je construis l’IA : des bancs d’essai avant les opinions, des garde-fous avant les démos, et une personne qui valide avant que le système n’agisse. Je travaille à distance avec mes clients, en français, en anglais ou en arabe.',
     'about.esprit': 'Diplôme d’ingénieur, génie logiciel · 2023 – 2026',
     'about.enit': 'Études de génie mécanique (CAO / calcul par éléments finis) · 2020 – 2023',
     'about.certs': 'Certifications',
@@ -100,8 +127,6 @@
     'demo.tf.cap1': 'Le copilote liste les tâches d’Atlas Mobile à risque, puis propose d’en réattribuer une : la modification attend l’approbation.',
     'demo.tf.cap2': 'Tableau d’équipe rempli par « Essayer la démo ».',
     'demo.tf.cap3': 'Automatisations Quand / Si / Alors avec historique d’exécution.',
-    'demo.crew.note': 'Avec un petit modèle local (Ollama, 3B), une question devient du SQL puis une réponse. Quand on lui demande de supprimer une table, le modèle écrit lui-même le DROP, et le validateur l’arrête avant que la base ne le voie. Les couches suivantes, appelées directement, refusent une seconde instruction et une écriture cachée dans un WITH. Les tests n’ont besoin d’aucune clé.',
-    'demo.crew.cap1': 'L’interface web sans clé : « drop the customers table » est écrit tel quel en SQL pour qu’on voie les gardes le refuser ; le validateur le bloque dès la première couche.',
     'demo.job.note': 'L’échantillon hors ligne : neuf offres, un doublon entre sources éliminé, les correspondances classées, quatre brouillons rédigés. La revue se fait d’une touche par brouillon, et un brouillon jamais approuvé ne peut pas être marqué comme envoyé.',
     'demo.job.cap1': 'La file de revue : modifier, approuver ou rejeter chaque brouillon. « Marquer comme envoyé » reste verrouillé tant que le brouillon n’est pas approuvé.',
     'demo.job.cap2': 'Les correspondances : le score de 0 à 100 de chaque offre, son calcul compétence par compétence, et les filtres qu’elle a passés.',
@@ -144,7 +169,7 @@
         var p = pair.split(':'), v = t(p[1], lang); if (v != null) el.setAttribute(p[0], v);
       });
     });
-    document.title = lang === 'fr' ? 'Oussama Chandoul — Ingénieur logiciel, Backend & IA' : 'Oussama Chandoul — Software Engineer, Backend & AI';
+    document.title = lang === 'fr' ? 'Oussama Chandoul — Ingénieur IA & backend : chatbots RAG, agents IA, API' : 'Oussama Chandoul — AI & Backend Engineer: RAG chatbots, AI agents, APIs';
     langButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     applyThemeLabel();
   }
@@ -185,7 +210,7 @@
         seen.unobserve(e.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.bento, .timeline, .hero').forEach(function (group) {
+    document.querySelectorAll('.bento, .timeline, .hero, .services, .cases').forEach(function (group) {
       group.querySelectorAll('.reveal').forEach(function (el, i) { el.style.setProperty('--d', (i * 0.07).toFixed(2) + 's'); });
     });
     reveals.forEach(function (el) { seen.observe(el); });
@@ -209,9 +234,9 @@
   // line: commands are typed, output appears; reduced motion shows it all at once. Text is built with text nodes.
   var MARKS = [
     [/^(HTTP 2\d\d|2\d\d (OK|Created|No Content)|✓|Healthy|BUY|Marked as submitted\.|\d+ passed|errors: none|All status codes as expected\.)/, 'ok'],
-    [/^(HTTP [45]\d\d|✗|error:|DB error:|'not authorized'|\(False,|Invalid transition|Not allowed|SELL)/, 'no']
+    [/^(HTTP [45]\d\d|✗|error:|Invalid transition|Not allowed|SELL)/, 'no']
   ];
-  var TOKENS = /\b2\d\d (?:OK|Created|No Content)\b|\b[45]\d\d (?:Unauthorized|Forbidden|Not Found|Bad Request)\b|All status codes as expected\.|HTTP [2-5]\d\d|✓|✗|\bHealthy\b|\bBUY\b|\bSELL\b|Marked as submitted\.|\b\d+ passed\b|errors: none|\berror:|DB error:|'not authorized'|\(False,|Invalid transition|Not allowed/g;
+  var TOKENS = /\b2\d\d (?:OK|Created|No Content)\b|\b[45]\d\d (?:Unauthorized|Forbidden|Not Found|Bad Request)\b|All status codes as expected\.|HTTP [2-5]\d\d|✓|✗|\bHealthy\b|\bBUY\b|\bSELL\b|Marked as submitted\.|\b\d+ passed\b|errors: none|\berror:|Invalid transition|Not allowed/g;
   function paint(line) {
     var el = document.createElement('span');
     el.className = 'ln';

@@ -1,4 +1,10 @@
 /* ------------------------------------------------------------------ tokens */
+/* fonts served from this site (SIL Open Font License, see assets/fonts) */
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../fonts/geist.woff2) format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(../fonts/geist-mono.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/instrument-serif.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/instrument-serif-italic.woff2) format('woff2'); }
+
 :root {
   --font-display: 'Instrument Serif', 'Times New Roman', serif;
   --font-body: 'Geist', ui-sans-serif, system-ui, sans-serif;
@@ -201,6 +207,20 @@ body::before {
 .section-head h2 { font: 400 clamp(38px, 4vw, 56px)/1.05 var(--font-display); letter-spacing: -.015em; }
 .section-head p:not(.kicker) { color: var(--muted); max-width: 40rem; }
 
+/* ------------------------------------------------------------------ /work/ (standalone page for Upwork) */
+.hero-shot { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.hero-shot img { width: 100%; height: auto; }
+.hero-shot .window { transform: none; }
+.work-page .nav-tools { margin-left: var(--space-6); }
+.work-page .contact .cta { margin-top: 28px; }
+
+/* ------------------------------------------------------------------ services */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.service { display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: var(--radius-md); background: var(--card); border: 1px solid var(--line); }
+.service h3 { font: 400 30px/1.1 var(--font-display); letter-spacing: -.01em; }
+.service > p { color: var(--ink-2); font-size: 15.5px; }
+.service .points li { font-size: 14.5px; }
+
 /* ------------------------------------------------------------------ bento */
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .card {
@@ -251,6 +271,18 @@ body::before {
   box-shadow: var(--shadow); transform: rotate(2.5deg); transition: transform .6s var(--ease);
 }
 .shot:hover .shot-2 { transform: rotate(0deg) translateY(-6px); }
+
+/* case studies */
+.cases { display: grid; gap: 16px; }
+.study h3 { font-size: clamp(30px, 3vw, 40px); text-wrap: balance; }
+.cs { margin: 0; display: grid; gap: 14px; }
+.cs dt { font: 500 12px/1.4 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.cs dd { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.cs-term { align-self: center; min-width: 0; }
+.cs-term pre { max-height: none; padding: 16px 18px; color: #A6B1BF; }
+.cs-term .hi { color: #EEF3F8; }
+.more-title { margin: 56px 0 20px; font: 400 30px/1.1 var(--font-display); }
+.bento.two { grid-template-columns: repeat(2, 1fr); }
 
 /* ------------------------------------------------------------------ timeline */
 .timeline { position: relative; display: grid; gap: 0; }
@@ -354,14 +386,16 @@ dialog.demo::backdrop { background: rgb(4 7 11 / .66); backdrop-filter: blur(6px
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .facts li:nth-child(3) { padding-left: 0; border-left: 0; }
-  .bento { grid-template-columns: repeat(2, 1fr); }
+  .bento, .bento.two { grid-template-columns: repeat(2, 1fr); }
+  .services { grid-template-columns: 1fr; }
   .flagship { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .nav { gap: 12px; padding: 12px 16px; }
   .nav-links { display: none; }
-  .nav-tools { margin-left: auto; }
+  .nav-tools, .work-page .nav-tools { margin-left: auto; }
+  .work-page .brand-name { display: none; }
   .brand-name { font-size: 15px; }
   .hero { padding: 36px 16px 24px; }
   .hero h1 { font-size: 44px; }
@@ -373,7 +407,8 @@ dialog.demo::backdrop { background: rgb(4 7 11 / .66); backdrop-filter: blur(6px
   .section { padding: 72px 16px 16px; }
   .section-head { grid-template-columns: 1fr; }
   .kicker { padding: 0; }
-  .bento { grid-template-columns: 1fr; }
+  .bento, .bento.two { grid-template-columns: 1fr; }
+  .cs-term pre { font-size: 11.5px; padding: 12px; }
   .card.span-2 { grid-column: auto; }
   .flagship { padding: 24px; gap: 28px; }
   .flagship h3 { font-size: 38px; }

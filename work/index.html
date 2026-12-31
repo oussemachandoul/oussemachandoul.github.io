@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oussama Chandoul — RAG chatbots, AI agents and backend APIs</title>
+  <meta name="description" content="I build chatbots and AI agents that work on your own data, and the secure backend behind them. Services, case studies with screenshots, and experience.">
+  <link rel="canonical" href="https://oussemachandoul.github.io/work/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oussama Chandoul — RAG chatbots, AI agents and backend APIs">
+  <meta property="og:description" content="Chatbots and AI agents that work on your own data, and the secure backend behind them. Case studies with screenshots.">
+  <meta property="og:url" content="https://oussemachandoul.github.io/work/">
+  <meta property="og:image" content="https://oussemachandoul.github.io/assets/img/og-work.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090C11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>
+    // follow the system theme; this page has no other script
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+</head>
+<body class="work-page">
+  <a class="skip" href="#cases">Skip to case studies</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Oussama Chandoul — top of page">
+      <span class="mono-mark" aria-hidden="true">OC</span>
+      <span class="brand-name">Oussama Chandoul</span>
+    </a>
+    <nav aria-label="Sections" class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#cases">Case studies</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn primary sm" href="https://www.upwork.com/freelancers/~01f561e7e95a0621cc" rel="noopener">Message me on Upwork</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span>AI &amp; Backend Engineer · Tunis · English, French, Arabic</span></p>
+        <h1 id="hero-title">I build chatbots and AI agents that work on your own data, <em>and the secure backend behind them.</em></h1>
+        <p class="lede">I'm Oussama Chandoul, an engineer in Tunis (ESPRIT engineering degree, 2026). You get a system you can check: answers show their sources, changes wait for your approval, and the code comes with tests.</p>
+        <div class="cta">
+          <a class="btn primary" href="#cases">See my work <span aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="https://www.upwork.com/freelancers/~01f561e7e95a0621cc" rel="noopener">Message me on Upwork <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="hero-shot">
+        <div class="window">
+          <div class="window-bar mono" aria-hidden="true"><i></i><i></i><i></i><span>an AI copilot that asks before it acts</span></div>
+          <img src="../assets/img/timeforge-copilot.webp" width="1440" height="900" decoding="async" fetchpriority="high"
+               alt="An AI copilot lists the tasks at risk, then proposes a change to one task and waits for Approve or Reject.">
+        </div>
+        <figcaption class="hint mono">From the TimeForge case study below.</figcaption>
+      </figure>
+
+      <ul class="facts" aria-label="Key numbers">
+        <li><strong>80%+</strong><span>right answers on 178 auto-graded questions, enterprise assistant built during my internship at Sagemcom</span></li>
+        <li><strong>400+</strong><span>database tables behind that assistant, running fully on the company’s servers</span></li>
+        <li><strong>43 / 50</strong><span>evaluation scenarios passed by my AI copilot on a small local model</span></li>
+        <li><strong>3</strong><span>working languages: English, French, Arabic</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <header class="section-head">
+        <p class="kicker mono">01</p>
+        <h2 id="services-title">What I can build for you</h2>
+        <p>Three kinds of work, alone or together.</p>
+      </header>
+
+      <div class="services">
+        <article class="service">
+          <h3>RAG chatbots</h3>
+          <p>A chatbot that answers from your documents or your database, not from guesswork. Each answer shows where it comes from, so your team can check it.</p>
+          <ul class="points">
+            <li>Answers in English and French</li>
+            <li>Can run on your own servers with a local model</li>
+            <li>Tested on a set of real questions before it ships</li>
+          </ul>
+        </article>
+        <article class="service">
+          <h3>AI agents</h3>
+          <p>An assistant that does tasks inside your tools: it looks things up, drafts, and prepares updates. Anything that changes data waits for a person to approve it.</p>
+          <ul class="points">
+            <li>Works within each user's permissions</li>
+            <li>Every action is logged</li>
+            <li>Not tied to one model provider</li>
+          </ul>
+        </article>
+        <article class="service">
+          <h3>Backend APIs</h3>
+          <p>The API, database and sign-in behind your product, in Python (FastAPI, Flask) or Java (Spring Boot).</p>
+          <ul class="points">
+            <li>Roles and access checks on every endpoint</li>
+            <li>Automated tests and a Docker setup</li>
+            <li>Documented, so another developer can take over</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+<section class="section" id="cases" aria-labelledby="work-title">
+      <header class="section-head">
+        <p class="kicker mono">02</p>
+        <h2 id="work-title">Case studies</h2>
+        <p>Personal and university projects, not client work.</p>
+      </header>
+
+      <div class="cases">
+        <article class="card flagship study" aria-labelledby="cs-tf">
+          <div class="flag-copy">
+            <p class="tag mono">AI agent · personal project</p>
+            <h3 id="cs-tf">TimeForge: an AI copilot that asks before it acts</h3>
+            <dl class="cs">
+              <div><dt>Problem</dt><dd>A team tool holds tasks, deadlines and chat, but people still dig through it to find what is late. An AI that edits tasks on its own would be a risk.</dd></div>
+              <div><dt>What I built</dt><dd>A team work app with an AI copilot. The copilot has 12 tools and works within the signed-in user’s permissions. It answers questions about the workspace with sources. When it wants to change something, it shows an approval card first.</dd></div>
+              <div><dt>Result</dt><dd>I tested the copilot on 50 prepared requests, with a small model that runs on a laptop. It handled 43 correctly (86%). The 7 misses were wrong or incomplete answers, never an unwanted change: in all 40 requests that asked for no change, it changed nothing. In all 6 attempts to get private content, it gave none. 117 automated checks on the API pass.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Stack">
+              <li>Angular</li><li>Spring Boot</li><li>MongoDB</li><li>WebSocket</li><li>Ollama / Groq / Gemini</li><li>Docker</li>
+            </ul>
+            <p class="hint mono">Started as a six-person ESPRIT project; this version is my rebuild.</p>
+          </div>
+          <div class="shot">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>timeforge · copilot</span></div>
+              <img src="../assets/img/timeforge-copilot.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="TimeForge copilot: it lists the tasks at risk, then proposes a change to one task and waits for Approve or Reject.">
+            </div>
+            <img class="shot-2" src="../assets/img/timeforge-board.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="TimeForge team board.">
+          </div>
+        </article>
+
+        <article class="card flagship study" aria-labelledby="cs-shop">
+          <div class="flag-copy">
+            <p class="tag mono">Secure backend · university project</p>
+            <h3 id="cs-shop">Medina Market: an online shop made safe to run</h3>
+            <dl class="cs">
+              <div><dt>Problem</dt><dd>An online shop built as a set of services worked in a demo but was not safe. Anyone could sign up as an admin, and the payment step charged whatever amount the browser sent.</dd></div>
+              <div><dt>What I built</dt><dd>Medina Market began as an ESPRIT team project, which I continued on my own. My part: the catalog service, sign-in with Keycloak, Stripe payments in test mode, and token (JWT) security at the gateway. I fixed both flaws in that part. Teammates wrote the other services, and their code keeps their names in the history.</dd></div>
+              <div><dt>Result</dt><dd>Sign-up now only creates customers, and only an admin can grant other roles. Payment takes an order id and reads the total on the server. All 227 automated checks on the services and all 67 on the shop’s pages pass.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Stack">
+              <li>Spring Boot</li><li>Spring Cloud Gateway</li><li>Keycloak</li><li>PostgreSQL</li><li>MongoDB</li><li>React + TypeScript</li><li>Docker</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>medina market · shop</span></div>
+              <img src="../assets/img/shop-storefront.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Medina Market storefront: the catalogue with search, categories and stock badges.">
+            </div>
+            <img class="shot-2" src="../assets/img/shop-cart.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="Cart with a promo code applied: discount, VAT and total.">
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+<section class="section" id="experience" aria-labelledby="exp-title">
+      <header class="section-head">
+        <p class="kicker mono">03</p>
+        <h2 id="exp-title">Experience</h2>
+        <p>Company code stays private. Here is what I built and what it achieved.</p>
+      </header>
+
+      <ol class="timeline">
+        <li class="role">
+          <div class="when mono"><span>Feb – Sep 2026</span><span>Tunis</span></div>
+          <div class="what">
+            <h3><span>AI Engineer, final-year internship</span> · Sagemcom</h3>
+            <ul class="points">
+              <li>Built an assistant that lets non-technical staff ask questions in plain French over an internal platform of 400+ tables. It runs fully on the company’s servers with local models.</li>
+              <li>Measured every change on 178 questions graded automatically: over 80% right answers. Unhandled LLM errors went from 18% to under 2%.</li>
+              <li>Also built a pipeline that turns R&amp;D data into reports: its map phase runs 60% faster in parallel, with a 98% completion rate.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>Ollama</li><li>RAG</li><li>Tool calling</li><li>MySQL</li><li>Flask</li><li>pytest</li></ul>
+          </div>
+        </li>
+        <li class="role">
+          <div class="when mono"><span>Aug – Oct 2025</span><span>Remote</span></div>
+          <div class="what">
+            <h3><span>AI Engineering Intern (remote)</span> · StudioLab</h3>
+            <ul class="points">
+              <li>Built, as sole developer, a French/English assistant that guides StudioLab’s cloud customers to the right page.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>Flask</li></ul>
+          </div>
+        </li>
+        <li class="role">
+          <div class="when mono"><span>Feb – Aug 2024</span><span>Tunis</span></div>
+          <div class="what">
+            <h3><span>Data Scientist, freelance, part-time</span> · Inkyfada</h3>
+            <ul class="points">
+              <li>Built a recommendation engine for articles: +18% click-through rate for 50K+ monthly readers.</li>
+              <li>Built engagement monitoring that flagged 30% more underperforming articles.</li>
+            </ul>
+            <ul class="chips"><li>Python</li><li>scikit-learn</li><li>NLP</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section contact" id="hire" aria-labelledby="hire-title">
+      <div>
+        <h2 id="hire-title">Have a project like these? <em>Tell me about it.</em></h2>
+        <p>Send me a short description on Upwork. I reply in English, French or Arabic.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://www.upwork.com/freelancers/~01f561e7e95a0621cc" rel="noopener">Message me on Upwork <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Oussama Chandoul</span>
+    <span>Hand-written HTML and CSS · no tracking</span>
+  </footer>
+</body>
+</html>

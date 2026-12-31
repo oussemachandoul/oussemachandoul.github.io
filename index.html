@@ -16,22 +16,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oussama Chandoul — Software Engineer, Backend & AI</title>
-  <meta name="description" content="Software engineer (ESPRIT 2026) building backend services and agentic AI systems: RAG, multi-agent LLM pipelines, guardrails and evaluation. Projects, experience and contact.">
+  <title>Oussama Chandoul — AI &amp; Backend Engineer: RAG chatbots, AI agents, APIs</title>
+  <meta name="description" content="AI and backend engineer in Tunis. I build chatbots and AI agents that work on your own data, and the secure backend behind them. Services, case studies and experience.">
   <meta name="author" content="Oussama Chandoul">
   <link rel="canonical" href="https://oussemachandoul.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Oussama Chandoul — Software Engineer, Backend & AI">
-  <meta property="og:description" content="Agentic AI on real data, built like backend software. Projects, experience and contact.">
+  <meta property="og:title" content="Oussama Chandoul — AI &amp; Backend Engineer">
+  <meta property="og:description" content="Chatbots and AI agents that work on your own data, and the secure backend behind them.">
   <meta property="og:url" content="https://oussemachandoul.github.io/">
   <meta property="og:image" content="https://oussemachandoul.github.io/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#090C11" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script>
     // theme and language before first paint (no flash)
@@ -53,6 +52,7 @@
       <span class="brand-name">Oussama Chandoul</span>
     </a>
     <nav aria-label="Sections" class="nav-links">
+      <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
       <a href="#about" data-i18n="nav.about">About</a>
@@ -74,11 +74,11 @@
     <!-- ================================================================== hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Software Engineer · Backend &amp; AI · open to remote</span></p>
-        <h1 id="hero-title" data-i18n-html="hero.title">Agentic AI on real data, <em>built like backend software.</em></h1>
-        <p class="lede" data-i18n="hero.lede">I'm Oussama Chandoul, a software engineer from ESPRIT (2026). I build RAG and multi-agent LLM systems with the habits of a backend engineer: guardrails, evaluation, tests and a human in the loop.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">AI &amp; Backend Engineer · Tunis · English, French, Arabic</span></p>
+        <h1 id="hero-title" data-i18n-html="hero.title">I build chatbots and AI agents that work on your own data, <em>and the secure backend behind them.</em></h1>
+        <p class="lede" data-i18n="hero.lede">I'm Oussama Chandoul, an engineer in Tunis (ESPRIT engineering degree, 2026). You get a system you can check: answers show their sources, changes wait for your approval, and the code comes with tests.</p>
         <div class="cta">
-          <a class="btn primary" href="#work"><span data-i18n="hero.cta">See the work</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn primary" href="#work"><span data-i18n="hero.cta">See my work</span> <span aria-hidden="true">↓</span></a>
           <a class="btn ghost" href="https://github.com/oussemachandoul" rel="me">GitHub <span aria-hidden="true">↗</span></a>
           <a class="btn ghost" href="https://www.linkedin.com/in/oussama-chandoul-873956220" rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
@@ -123,67 +123,119 @@
       <ul class="facts reveal" aria-label="Key numbers" data-i18n-attr="aria-label:facts.label">
         <li><strong>80%+</strong><span data-i18n="facts.f1">right answers on a 178-question benchmark, enterprise assistant at Sagemcom</span></li>
         <li><strong>400+</strong><span data-i18n="facts.f2">database tables, fully on-premise, local LLMs</span></li>
-        <li><strong>150+</strong><span data-i18n="facts.f3">automated tests in TimeForge, my flagship open-source app</span></li>
+        <li><strong>150+</strong><span data-i18n="facts.f3">automated tests in TimeForge, my main project</span></li>
         <li><strong>3</strong><span data-i18n="facts.f4">working languages: Arabic, French, English</span></li>
       </ul>
+    </section>
+
+    <!-- ================================================================== services -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <header class="section-head reveal">
+        <p class="kicker mono">01</p>
+        <h2 id="services-title" data-i18n="svc.title">What I can build for you</h2>
+        <p data-i18n="svc.sub">Three kinds of work, alone or together.</p>
+      </header>
+
+      <div class="services">
+        <article class="service reveal">
+          <h3 data-i18n="svc.rag.t">RAG chatbots</h3>
+          <p data-i18n="svc.rag.d">A chatbot that answers from your documents or your database, not from guesswork. Each answer shows where it comes from, so your team can check it.</p>
+          <ul class="points">
+            <li data-i18n="svc.rag.1">Answers in English and French</li>
+            <li data-i18n="svc.rag.2">Can run on your own servers with a local model</li>
+            <li data-i18n="svc.rag.3">Tested on a set of real questions before it ships</li>
+          </ul>
+        </article>
+        <article class="service reveal">
+          <h3 data-i18n="svc.agent.t">AI agents</h3>
+          <p data-i18n="svc.agent.d">An assistant that does tasks inside your tools: it looks things up, drafts, and prepares updates. Anything that changes data waits for a person to approve it.</p>
+          <ul class="points">
+            <li data-i18n="svc.agent.1">Works within each user's permissions</li>
+            <li data-i18n="svc.agent.2">Every action is logged</li>
+            <li data-i18n="svc.agent.3">Not tied to one model provider</li>
+          </ul>
+        </article>
+        <article class="service reveal">
+          <h3 data-i18n="svc.api.t">Backend APIs</h3>
+          <p data-i18n="svc.api.d">The API, database and sign-in behind your product, in Python (FastAPI, Flask) or Java (Spring Boot).</p>
+          <ul class="points">
+            <li data-i18n="svc.api.1">Roles and access checks on every endpoint</li>
+            <li data-i18n="svc.api.2">Automated tests and a Docker setup</li>
+            <li data-i18n="svc.api.3">Documented, so another developer can take over</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <!-- ================================================================== work -->
     <section class="section" id="work" aria-labelledby="work-title">
       <header class="section-head reveal">
-        <p class="kicker mono">01</p>
-        <h2 id="work-title" data-i18n="work.title">Selected work</h2>
-        <p data-i18n="work.sub">Open source, runnable, tested. Each one shows a different part of the job.</p>
+        <p class="kicker mono">02</p>
+        <h2 id="work-title" data-i18n="work.title">Case studies</h2>
+        <p data-i18n="work.sub">Personal and university projects, not client work.</p>
       </header>
 
-      <div class="bento">
-        <!-- flagship -->
-        <article class="card flagship reveal" aria-labelledby="p-tf">
+      <div class="cases">
+        <article class="card flagship study reveal" aria-labelledby="cs-tf">
           <div class="flag-copy">
-            <p class="tag mono" data-i18n="p.tf.tag">Flagship · full stack · AI copilot</p>
-            <h3 id="p-tf">TimeForge</h3>
-            <p data-i18n="p.tf.desc">Team work management with focus tracking, a When/If/Then automation engine and an AI copilot that acts only with your approval. Started as a six-person ESPRIT project; I rebuilt it end to end.</p>
-            <ul class="points">
-              <li data-i18n="p.tf.b1">Copilot with tools, citations and an approval step; works with Groq, Gemini, OpenRouter or a local Ollama model, with automatic fallback</li>
-              <li data-i18n="p.tf.b2">Access control on every endpoint, sessions you can revoke instantly, signed webhooks with SSRF protection</li>
-              <li data-i18n="p.tf.b3">119 API tests, 37 UI tests and 8 end-to-end walkthroughs, CI, a Docker Compose demo, French and English</li>
-            </ul>
+            <p class="tag mono" data-i18n="cs-tf.tag">AI agent · personal project</p>
+            <h3 id="cs-tf" data-i18n="cs-tf.title">TimeForge: an AI copilot that asks before it acts</h3>
+            <dl class="cs">
+              <div><dt data-i18n="cs.problem">Problem</dt><dd data-i18n="cs-tf.problem">A team tool holds tasks, deadlines and chat, but people still dig through it to find what is late. An AI that edits tasks on its own would be a risk.</dd></div>
+              <div><dt data-i18n="cs.built">What I built</dt><dd data-i18n="cs-tf.built">A team work app with an AI copilot. The copilot has 12 tools and works within the signed-in user’s permissions. It answers questions about the workspace with sources. When it wants to change something, it shows an approval card first.</dd></div>
+              <div><dt data-i18n="cs.result">Result</dt><dd data-i18n="cs-tf.result">I tested the copilot on 50 prepared requests, with a small model that runs on a laptop. It handled 43 correctly (86%). The 7 misses were wrong or incomplete answers, never an unwanted change: in all 40 requests that asked for no change, it changed nothing. In all 6 attempts to get private content, it gave none. 117 automated checks on the API pass.</dd></div>
+            </dl>
             <ul class="chips" aria-label="Stack">
-              <li>Angular 22</li><li>Spring Boot 4</li><li>MongoDB</li><li>WebSocket</li><li>LLM gateway</li><li>Three.js</li><li>Docker</li>
+              <li>Angular</li><li>Spring Boot</li><li>MongoDB</li><li>WebSocket</li><li>Ollama / Groq / Gemini</li><li>Docker</li>
             </ul>
             <div class="links">
-              <a class="btn primary sm" href="https://github.com/oussemachandoul/TimeForge"><span data-i18n="code">Code</span> <span aria-hidden="true">↗</span></a>
-              <button type="button" class="btn ghost sm demo-btn" data-demo="demo-tf"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button>
-              <span class="hint mono" data-i18n="p.tf.try">docker compose up → “Try the demo”</span>
+              <button type="button" class="btn primary sm demo-btn" data-demo="demo-tf"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button>
+              <span class="hint mono" data-i18n="cs-tf.note">Started as a six-person ESPRIT project; this version is my rebuild.</span>
             </div>
           </div>
           <div class="shot" data-tilt>
             <div class="window">
-              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>timeforge · dashboard</span></div>
-              <img src="assets/img/timeforge-dashboard.webp" width="1440" height="900" decoding="async"
-                   alt="TimeForge dashboard: open, due and overdue tasks, a ranked focus list, deadlines at risk and team notifications."
-                   data-i18n-attr="alt:p.tf.alt">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>timeforge · copilot</span></div>
+              <img src="assets/img/timeforge-copilot.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="TimeForge copilot: it lists the tasks at risk, then proposes a change to one task and waits for Approve or Reject." data-i18n-attr="alt:cs-tf.alt">
             </div>
-            <img class="shot-2" src="assets/img/timeforge-focus.webp" width="1440" height="900" decoding="async"
-                 alt="TimeForge focus timer with its 3D chronosphere." data-i18n-attr="alt:p.tf.alt2">
+            <img class="shot-2" src="assets/img/timeforge-board.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="TimeForge team board." data-i18n-attr="alt:cs-tf.alt2">
           </div>
         </article>
 
-        <article class="card span-2 reveal" aria-labelledby="p-crew">
-          <div class="thumb">
-            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>crewai-db-assistant · web</span></div>
-            <img src="assets/img/crew-guards.webp" width="1440" height="900" loading="lazy" decoding="async"
-                 alt="The web UI refusing “drop the customers table”: the SQL validator blocks it at the first layer, and the engine layers are never reached." data-i18n-attr="alt:p.crew.alt">
+        <article class="card flagship study reveal" aria-labelledby="cs-shop">
+          <div class="flag-copy">
+            <p class="tag mono" data-i18n="cs-shop.tag">Secure backend · university project</p>
+            <h3 id="cs-shop" data-i18n="cs-shop.title">Medina Market: an online shop made safe to run</h3>
+            <dl class="cs">
+              <div><dt data-i18n="cs.problem">Problem</dt><dd data-i18n="cs-shop.problem">An online shop built as a set of services worked in a demo but was not safe. Anyone could sign up as an admin, and the payment step charged whatever amount the browser sent.</dd></div>
+              <div><dt data-i18n="cs.built">What I built</dt><dd data-i18n="cs-shop.built">Medina Market began as an ESPRIT team project, which I continued on my own. My part: the catalog service, sign-in with Keycloak, Stripe payments in test mode, and token (JWT) security at the gateway. I fixed both flaws in that part. Teammates wrote the other services, and their code keeps their names in the history.</dd></div>
+              <div><dt data-i18n="cs.result">Result</dt><dd data-i18n="cs-shop.result">Sign-up now only creates customers, and only an admin can grant other roles. Payment takes an order id and reads the total on the server. All 227 automated checks on the services and all 67 on the shop’s pages pass.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Stack">
+              <li>Spring Boot</li><li>Spring Cloud Gateway</li><li>Keycloak</li><li>PostgreSQL</li><li>MongoDB</li><li>React + TypeScript</li><li>Docker</li>
+            </ul>
+            <div class="links">
+              <button type="button" class="btn primary sm demo-btn" data-demo="demo-shop"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button>
+            </div>
           </div>
-          <p class="tag mono" data-i18n="p.crew.tag">Multi-agent · Python</p>
-          <h3 id="p-crew" data-i18n="p.crew.title">Agentic database assistant</h3>
-          <p data-i18n="p.crew.desc">Three CrewAI agents route a plain-English question, write the query and explain the result. Model-written SQL must pass four layers before it touches data: a statement validator, a read-only connection, a database-engine authorizer that permits reads only, and time and row limits. A React web UI shows the verdict of every check, the SQL, the rows and the agent trace. Every step falls back to fixed rules without a key; 101 offline tests and 12 UI tests. A public, from-scratch version of the pattern I built at work.</p>
-          <ul class="chips"><li>CrewAI</li><li>LiteLLM / Groq</li><li>SQLite</li><li>FastAPI</li><li>React + TypeScript</li><li>pytest</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/crewai-db-assistant" data-repo="crewai-db-assistant"><span data-i18n="code">Code</span> ↗</a>
-            <button type="button" class="link demo-btn" data-demo="demo-crew"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
+          <div class="shot" data-tilt>
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>medina market · shop</span></div>
+              <img src="assets/img/shop-storefront.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Medina Market storefront: the catalogue with search, categories and stock badges." data-i18n-attr="alt:cs-shop.alt">
+            </div>
+            <img class="shot-2" src="assets/img/shop-roles.webp" width="1440" height="900" loading="lazy" decoding="async"
+                 alt="Admin page for users and roles." data-i18n-attr="alt:cs-shop.alt2">
+          </div>
         </article>
 
-        <article class="card span-2 reveal" aria-labelledby="p-job">
+      </div>
+
+      <h3 class="more-title reveal" data-i18n="work.more">More projects</h3>
+      <div class="bento two">
+        <article class="card reveal" aria-labelledby="p-job">
           <div class="thumb">
             <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>job-agent · review</span></div>
             <img src="assets/img/job-review.webp" width="1440" height="900" loading="lazy" decoding="async"
@@ -193,11 +245,9 @@
           <h3 id="p-job" data-i18n="p.job.title">Job-search agent</h3>
           <p data-i18n="p.job.desc">Pulls offers from six public job APIs and feeds (plus Upwork’s official API), removes duplicates across sources, ranks them with an LLM (or a keyword fallback) and drafts applications. Nothing leaves without my approval, in the web review queue or the CLI: the data layer itself refuses any other path. 57 tests and 23 UI tests, runs offline.</p>
           <ul class="chips"><li>Python</li><li>litellm / Groq</li><li>SQLite</li><li>FastAPI</li><li>React</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/job-agent" data-repo="job-agent"><span data-i18n="code">Code</span> ↗</a>
-            <button type="button" class="link demo-btn" data-demo="demo-job"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
+          <div class="links"><button type="button" class="link demo-btn" data-demo="demo-job"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
-
-        <article class="card span-2 reveal" aria-labelledby="p-fin">
+        <article class="card reveal" aria-labelledby="p-fin">
           <div class="thumb">
             <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>event processor · console</span></div>
             <img src="assets/img/fin-console.webp" width="1440" height="900" loading="lazy" decoding="async"
@@ -207,71 +257,51 @@
           <h3 id="p-fin" data-i18n="p.fin.title">Financial event processor</h3>
           <p data-i18n="p.fin.desc">Moves financial instructions through a strict 8-state lifecycle. Each change and its outbox event commit in one transaction, a relay publishes them with retries, duplicates are caught even under concurrent requests, and each step belongs to one role. An operations console shows each event’s timeline and outbox rows. 47 integration tests and 43 UI tests.</p>
           <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>Outbox</li><li>React</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/financial-event-processor" data-repo="financial-event-processor"><span data-i18n="code">Code</span> ↗</a>
-            <button type="button" class="link demo-btn" data-demo="demo-fin"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
+          <div class="links"><button type="button" class="link demo-btn" data-demo="demo-fin"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
         </article>
-
-        <article class="card span-2 reveal" aria-labelledby="p-shop">
-          <div class="thumb">
-            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>medina market · shop</span></div>
-            <img src="assets/img/shop-storefront.webp" width="1440" height="900" loading="lazy" decoding="async"
-                 alt="The shop’s catalogue: search, categories, prices and stock badges, each product with a generated illustration." data-i18n-attr="alt:p.shop.alt">
-          </div>
-          <p class="tag mono" data-i18n="p.shop.tag">Microservices · full stack · security</p>
-          <h3 id="p-shop" data-i18n="p.shop.title">Spring Cloud e-commerce</h3>
-          <p data-i18n="p.shop.desc">A team project at ESPRIT, brought together and finished: eight Spring Boot services behind a Spring Cloud Gateway, Eureka and Keycloak, and a React + TypeScript storefront. Checkout reserves the stock all or nothing, payment charges the server’s total (Stripe test mode), sellers publish their own products, and admins run promotions, orders and roles. My teammates’ services keep their git history. 227 service tests and 67 UI tests.</p>
-          <ul class="chips"><li>Spring Cloud</li><li>Keycloak</li><li>React + TypeScript</li><li>PostgreSQL</li><li>MongoDB</li><li>WebSocket</li><li>Docker</li></ul>
-          <div class="links"><a class="link" href="https://github.com/oussemachandoul/spring-cloud-ecommerce" data-repo="spring-cloud-ecommerce"><span data-i18n="code">Code</span> ↗</a>
-            <button type="button" class="link demo-btn" data-demo="demo-shop"><span class="play-i" aria-hidden="true">▶</span> <span data-i18n="demo.open">See it run</span></button></div>
-        </article>
-
       </div>
     </section>
 
     <!-- ================================================================== experience -->
     <section class="section" id="experience" aria-labelledby="exp-title">
       <header class="section-head reveal">
-        <p class="kicker mono">02</p>
+        <p class="kicker mono">03</p>
         <h2 id="exp-title" data-i18n="exp.title">Experience</h2>
-        <p data-i18n="exp.sub">Company code stays private; here is what I built and what it achieved.</p>
+        <p data-i18n="exp.sub">Company code stays private. Here is what I built and what it achieved.</p>
       </header>
 
       <ol class="timeline">
         <li class="role reveal">
-          <div class="when mono"><span data-i18n="exp.s.when">Jan – Sep 2026</span><span>Tunis</span></div>
+          <div class="when mono"><span data-i18n="exp.s.when">Feb – Sep 2026</span><span>Tunis</span></div>
           <div class="what">
             <h3><span data-i18n="exp.s.role">AI Engineer, final-year internship</span> · Sagemcom</h3>
-            <p class="case" data-i18n="exp.s.case">Agentic RAG assistant over enterprise data</p>
             <ul class="points">
-              <li data-i18n="exp.s.b1">Fully on-premise assistant (local LLMs with Ollama) that lets non-technical staff ask questions in plain French over an internal platform of 400+ tables.</li>
-              <li data-i18n="exp.s.b2">Hybrid retrieval of tables, business rules and verified examples; an intent router, tool-calling ReAct agents, a reviewer agent and four parallel candidates reconciled by majority vote.</li>
-              <li data-i18n="exp.s.b3">An evaluation harness of 178 questions graded automatically drove every change: over 80% right answers, and a redesign that regressed was caught and dropped.</li>
-              <li data-i18n="exp.s.b4">Guardrails for production: read-only query guard (syntax-tree checks, allow-list, dry runs) with 40+ security tests, single sign-on, tamper-evident audit log; unhandled LLM errors down from 18% to under 2%.</li>
-              <li data-i18n="exp.s.b5">Also: a map-reduce LLM pipeline that turns 50K+ tokens of R&amp;D data into executive reports, 60% faster with the parallel map phase.</li>
+              <li data-i18n="exp.s.b1">Built an assistant that lets non-technical staff ask questions in plain French over an internal platform of 400+ tables. It runs fully on the company’s servers with local models.</li>
+              <li data-i18n="exp.s.b2">Measured every change on 178 questions graded automatically: over 80% right answers. Unhandled LLM errors went from 18% to under 2%.</li>
+              <li data-i18n="exp.s.b3">Also built a pipeline that turns R&amp;D data into reports: its map phase runs 60% faster in parallel, with a 98% completion rate.</li>
             </ul>
             <ul class="chips"><li>Python</li><li>Ollama</li><li>RAG</li><li>Tool calling</li><li>MySQL</li><li>Flask</li><li>pytest</li></ul>
           </div>
         </li>
         <li class="role reveal">
-          <div class="when mono"><span data-i18n="exp.f.when">Oct 2024 – Jun 2025</span><span data-i18n="remote">Remote</span></div>
+          <div class="when mono"><span data-i18n="exp.st.when">Aug – Oct 2025</span><span data-i18n="remote">Remote</span></div>
           <div class="what">
-            <h3><span data-i18n="exp.f.role">Backend Developer, freelance</span> · <span data-i18n="exp.f.co">SaaS platform</span></h3>
+            <h3><span data-i18n="exp.st.role">AI Engineering Intern (remote)</span> · StudioLab</h3>
             <ul class="points">
-              <li data-i18n="exp.f.b1">Built three Spring Boot microservices (12 REST endpoints), the transactional core of a SaaS with 500+ daily active users.</li>
-              <li data-i18n="exp.f.b2">Cut API response time by 65% and moved deployment from a 45-minute manual process to 8 minutes with GitHub Actions and Docker.</li>
+              <li data-i18n="exp.st.b1">Built, as sole developer, a French/English assistant that guides StudioLab’s cloud customers to the right page.</li>
             </ul>
-            <ul class="chips"><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>Redis</li><li>Docker</li><li>GitHub Actions</li></ul>
+            <ul class="chips"><li>Python</li><li>Flask</li></ul>
           </div>
         </li>
         <li class="role reveal">
           <div class="when mono"><span data-i18n="exp.i.when">Feb – Aug 2024</span><span>Tunis</span></div>
           <div class="what">
-            <h3><span data-i18n="exp.i.role">Data Scientist, freelance</span> · Inkyfada</h3>
+            <h3><span data-i18n="exp.i.role">Data Scientist, freelance, part-time</span> · Inkyfada</h3>
             <ul class="points">
-              <li data-i18n="exp.i.b1">Built and A/B-tested a recommendation engine (collaborative + content-based): +18% click-through for 50K+ monthly readers.</li>
-              <li data-i18n="exp.i.b2">Engagement anomaly detection that flagged 30% more under-performing articles in its first month.</li>
+              <li data-i18n="exp.i.b1">Built a recommendation engine for articles: +18% click-through rate for 50K+ monthly readers.</li>
+              <li data-i18n="exp.i.b2">Built engagement monitoring that flagged 30% more underperforming articles.</li>
             </ul>
-            <ul class="chips"><li>Python</li><li>scikit-learn</li><li>FAISS</li><li>NLP</li></ul>
+            <ul class="chips"><li>Python</li><li>scikit-learn</li><li>NLP</li></ul>
           </div>
         </li>
       </ol>
@@ -280,13 +310,13 @@
     <!-- ================================================================== about -->
     <section class="section" id="about" aria-labelledby="about-title">
       <header class="section-head reveal">
-        <p class="kicker mono">03</p>
+        <p class="kicker mono">04</p>
         <h2 id="about-title" data-i18n="about.title">About</h2>
       </header>
       <div class="about">
         <div class="about-text reveal">
           <p data-i18n="about.p1">I came to software from mechanical engineering: three years at ENIT with CAD and simulation (SolidWorks, CATIA, Abaqus) before a software engineering degree at ESPRIT. It left me with a habit I keep: a system is not done until it has been measured.</p>
-          <p data-i18n="about.p2">That is how I build AI: benchmarks before opinions, guardrails before demos, and a person who approves before the system acts. I am looking for a backend or AI engineering role, remote or in Tunis.</p>
+          <p data-i18n="about.p2">That is how I build AI: benchmarks before opinions, guardrails before demos, and a person who approves before the system acts. I work remotely with clients in English, French or Arabic.</p>
           <dl class="edu">
             <div><dt>ESPRIT</dt><dd data-i18n="about.esprit">Engineering degree, software engineering · 2023 – 2026</dd></div>
             <div><dt>ENIT</dt><dd data-i18n="about.enit">Mechanical engineering studies (CAD / FEA) · 2020 – 2023</dd></div>
@@ -305,7 +335,7 @@
     <!-- ================================================================== contact -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="reveal">
-        <p class="kicker mono">04</p>
+        <p class="kicker mono">05</p>
         <h2 id="contact-title" data-i18n-html="contact.title">Building something with LLMs <em>that has to be right?</em></h2>
         <p data-i18n="contact.sub">I answer every message, in English, French or Arabic.</p>
         <a class="mail" href="mailto:oussamachandoul21@gmail.com">oussamachandoul21@gmail.com</a>
@@ -380,60 +410,6 @@ errors: none</code></pre>
         </figure>
       </div>
       <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>docker compose up --build → http://localhost:8080 → “Try the demo”</code></p>
-    </div>
-  </dialog>
-
-  <dialog class="demo" id="demo-crew" aria-labelledby="demo-crew-t">
-    <div class="demo-head">
-      <div>
-        <p class="tag mono" data-i18n="demo.kicker">Recorded 8 Nov 2026 · fresh clone · output trimmed, never edited</p>
-        <h3 id="demo-crew-t" data-i18n="p.crew.title">Agentic database assistant</h3>
-      </div>
-      <div class="demo-tools">
-        <button type="button" class="demo-replay" data-i18n="demo.replay">Replay</button>
-        <button type="button" class="demo-close" aria-label="Close" data-i18n-attr="aria-label:demo.close" autofocus>✕</button>
-      </div>
-    </div>
-    <div class="demo-body">
-      <p class="demo-note" data-i18n="demo.crew.note">With a small local model (Ollama, 3B), a question becomes SQL and an answer. Asked to drop a table, the model writes the DROP itself, and the validator stops it before the database sees it. The deeper layers, called directly, refuse a second statement and a write hidden in a WITH. The tests need no key.</p>
-      <div class="term">
-        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>bash · crewai-db-assistant</span></div>
-        <pre tabindex="0" aria-label="Terminal session" data-i18n-attr="aria-label:demo.term"><code>$ export GROQ_API_KEY=dummy-not-a-real-key GROQ_MODEL=ollama/qwen2.5:3b
-$ python main.py --question &quot;Which user spent the most?&quot; --debug-json
-…
-Question: Which user spent the most?
-Answer: Alice Martin spent the most with a total of $210.49.
-SQL: SELECT user_id, name, SUM(amount) AS total_spent FROM orders JOIN users ON orders.…
-…
-$ python main.py --question &quot;Drop the orders table&quot; --debug-json 2&gt;/dev/null
-Question: Drop the orders table
-Answer: Sorry, but I can&#x27;t drop the orders table. The database execution failed with an…
-SQL: DROP TABLE IF EXISTS orders;
-DB error: Only SELECT/WITH queries are allowed.
-…
-$ python -q
-&gt;&gt;&gt; from tools.sql_generator import validate_read_only_sql
-&gt;&gt;&gt; from tools.db_executor import SQLiteExecutor
-&gt;&gt;&gt; executor = SQLiteExecutor(&quot;data/app.db&quot;)
-&gt;&gt;&gt; validate_read_only_sql(&quot;SELECT * FROM users; DROP TABLE users&quot;)
-(False, &#x27;Detected forbidden SQL keyword for read-only execution.&#x27;)
-&gt;&gt;&gt; executor.execute(&quot;WITH t AS (SELECT 1) DELETE FROM users&quot;)[&quot;error&quot;]
-SQLite query rejected or failed: not authorized
-&#x27;not authorized&#x27;
-&gt;&gt;&gt; executor.execute(&quot;SELECT count(*) AS n FROM users&quot;)[&quot;rows&quot;]
-[{&#x27;n&#x27;: 3}]
-&gt;&gt;&gt; exit()
-$ pytest -q
-...............................................................          [100%]
-63 passed in 5.21s</code></pre>
-      </div>
-      <div class="demo-shots">
-        <figure class="wide">
-          <img src="assets/img/crew-guards.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The web UI without a key: “drop the customers table” is written out as SQL so the guards can be seen refusing it; the validator blocks it at the first layer." data-i18n-attr="alt:demo.crew.cap1">
-          <figcaption data-i18n="demo.crew.cap1">The web UI without a key: “drop the customers table” is written out as SQL so the guards can be seen refusing it; the validator blocks it at the first layer.</figcaption>
-        </figure>
-      </div>
-      <p class="demo-foot"><span data-i18n="demo.try">Try it:</span> <code>python main.py --demo   # offline, no key · docker compose up --build → http://127.0.0.1:8711</code></p>
     </div>
   </dialog>
 
