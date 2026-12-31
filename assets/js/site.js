@@ -121,8 +121,9 @@
     'sk.data.v': 'MySQL, MongoDB, PostgreSQL, Redis, scikit-learn, pandas, systèmes de recommandation, détection d’anomalies',
     'sk.ops': 'Livraison',
     'sk.ops.v': 'Docker, GitHub Actions, Linux, tests à tous les niveaux (unitaires, intégration, bout en bout), Angular côté front',
-    'contact.title': 'Vous construisez quelque chose avec des LLM <em>qui doit être juste ?</em>',
-    'contact.sub': 'Je réponds à chaque message, en français, en anglais ou en arabe.',
+    'cta.upwork': 'Écrivez-moi sur Upwork',
+    'contact.title': 'Vous avez un projet de ce type ? <em>Parlons-en.</em>',
+    'contact.sub': 'Envoyez-moi une courte description sur Upwork. Je réponds en français, en anglais ou en arabe.',
     /* recorded demos */
     'demo.open': 'Voir la démo',
     'demo.kicker': 'Enregistré le 8 nov. 2026 · clone neuf · sortie raccourcie, jamais modifiée',
@@ -147,8 +148,7 @@
     'demo.shop.cap3': 'Paiement simulé effectué ; le service de notifications pousse la confirmation en direct.',
     'demo.shop.cap4': 'Le produit d’un vendeur, publié dans le catalogue avec son stock réel.',
     'demo.shop.cap5': 'Admin : l’inscription ne crée que des clients ; vendeur et manager s’accordent ici, admin jamais.',
-    'foot': 'HTML, CSS et JavaScript écrits à la main · aucun pistage',
-    'foot.src': 'Source ↗'
+    'foot': 'HTML, CSS et JavaScript écrits à la main · aucun pistage'
   };
 
   /* ---------------------------------------------------------------- language */
